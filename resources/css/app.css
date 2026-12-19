@@ -1,0 +1,183 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+/* Dark mode berbasis class .dark di <html> (diset sebelum render, lihat layouts/app) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* =========================================================
+   Token warna (disetujui Tahap 1 — docs/design-preview.html)
+   Nilai mentah di :root/.dark, lalu dipetakan ke utilitas Tailwind
+   lewat @theme inline sehingga bg-surface, text-primary, dst.
+   otomatis berganti saat mode gelap tanpa perlu prefix dark:.
+   ========================================================= */
+:root {
+    --bg: #F7F5EF;
+    --surface: #FFFFFF;
+    --surface-2: #EFECE3;
+    --line: #DDD8CB;
+    --line-strong: #8C887C;
+    --ink: #1A1F1C;
+    --ink-muted: #545D57;
+
+    --primary: #0F5132;
+    --primary-hover: #0B3D26;
+    --primary-soft: #E4EFE8;
+    --on-primary: #FFFFFF;
+
+    --accent: #C9A227;      /* isian & dekorasi saja, BUKAN teks di latar terang */
+    --accent-ink: #80620C;  /* emas untuk teks */
+    --accent-soft: #FBF3D9;
+    --on-accent: #1A1F1C;
+
+    --ok-fg: #166534;   --ok-bg: #DCFCE7;
+    --warn-fg: #92400E; --warn-bg: #FEF3C7;
+    --bad-fg: #B42318;  --bad-bg: #FEE4E2;
+    --info-fg: #1E40AF; --info-bg: #DBEAFE;
+    --mute-fg: #475467; --mute-bg: #EAECF0;
+
+    --elev-card: 0 1px 2px rgb(26 31 28 / .05), 0 8px 24px -12px rgb(26 31 28 / .14);
+}
+
+.dark {
+    --bg: #0D1210;
+    --surface: #141B17;
+    --surface-2: #1B241F;
+    --line: #26312B;
+    --line-strong: #6B7A71;
+    --ink: #E7ECE9;
+    --ink-muted: #A2ADA6;
+
+    --primary: #6FCF97;
+    --primary-hover: #8EDBAE;
+    --primary-soft: #12291C;
+    --on-primary: #0D1210;
+
+    --accent: #E5C35A;
+    --accent-ink: #E5C35A;
+    --accent-soft: #2E2410;
+    --on-accent: #0D1210;
+
+    --ok-fg: #86EFAC;   --ok-bg: #12291C;
+    --warn-fg: #FCD34D; --warn-bg: #2E2410;
+    --bad-fg: #FCA5A5;  --bad-bg: #3A1715;
+    --info-fg: #93C5FD; --info-bg: #14223F;
+    --mute-fg: #D0D5DD; --mute-bg: #252B33;
+
+    --elev-card: 0 1px 2px rgb(0 0 0 / .3), 0 8px 24px -12px rgb(0 0 0 / .6);
+
+    color-scheme: dark;
+}
+
+@theme inline {
+    --color-bg: var(--bg);
+    --color-surface: var(--surface);
+    --color-surface-2: var(--surface-2);
+    --color-line: var(--line);
+    --color-line-strong: var(--line-strong);
+    --color-ink: var(--ink);
+    --color-ink-muted: var(--ink-muted);
+
+    --color-primary: var(--primary);
+    --color-primary-hover: var(--primary-hover);
+    --color-primary-soft: var(--primary-soft);
+    --color-on-primary: var(--on-primary);
+
+    --color-accent: var(--accent);
+    --color-accent-ink: var(--accent-ink);
+    --color-accent-soft: var(--accent-soft);
+    --color-on-accent: var(--on-accent);
+
+    --color-ok: var(--ok-fg);     --color-ok-soft: var(--ok-bg);
+    --color-warn: var(--warn-fg); --color-warn-soft: var(--warn-bg);
+    --color-bad: var(--bad-fg);   --color-bad-soft: var(--bad-bg);
+    --color-info: var(--info-fg); --color-info-soft: var(--info-bg);
+    --color-mute: var(--mute-fg); --color-mute-soft: var(--mute-bg);
+
+    --shadow-card: var(--elev-card);
+}
+
+@theme {
+    --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+    --radius-card: 1.5rem;
+    --ease-out: cubic-bezier(.2, .7, .2, 1);
+
+    --breakpoint-xs: 26rem;
+}
+
+/* =========================================================
+   Dasar
+   ========================================================= */
+@layer base {
+    html {
+        -webkit-text-size-adjust: 100%;
+        scroll-padding-top: 5rem; /* agar anchor tidak tertutup navbar sticky */
+    }
+
+    body {
+        @apply bg-bg text-ink font-sans antialiased;
+        font-size: 1.0625rem;
+        line-height: 1.7;
+    }
+
+    h1, h2, h3, h4 {
+        @apply font-display text-ink;
+        font-weight: 600;
+        line-height: 1.1;
+        letter-spacing: -0.02em;
+        text-wrap: balance;
+    }
+
+    a {
+        text-underline-offset: 3px;
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--primary);
+        outline-offset: 3px;
+        border-radius: 6px;
+    }
+
+    [x-cloak] {
+        display: none !important;
+    }
+}
+
+/* =========================================================
+   Animasi (Tahap 1, animasi 1 — fade & slide-up)
+   Hanya aktif bila JS berjalan (class .js), jadi konten tetap
+   terlihat bila JS mati atau gagal dimuat.
+   ========================================================= */
+@layer components {
+    .js .reveal {
+        opacity: 0;
+        transform: translateY(18px);
+        transition: opacity .5s var(--ease-out), transform .5s var(--ease-out);
+        transition-delay: var(--delay, 0ms);
+    }
+
+    .js .reveal.is-visible {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    .js .reveal {
+        opacity: 1;
+        transform: none;
+    }
+}

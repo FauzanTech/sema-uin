@@ -65,7 +65,17 @@ Audit log (activitylog) untuk perubahan regulasi dan status aspirasi.
 - Jangan menjalankan perintah yang menghapus database produksi atau file di luar folder proyek.
 
 ## Perintah penting
-- Dev server: `composer run dev`
-- Test: `php artisan test` (Pest)
+- Dev server: `composer run dev` → Laravel di http://localhost:8010, Vite di port 5183
+  (port 8000/5173 dipakai proyek BEM; Vite memakai `strictPort`, jadi gagal jelas bila bentrok)
+- Test: `php artisan test` (Pest, SQLite in-memory — tidak menyentuh DB MySQL lokal)
 - Build aset: `npm run build`
 - Reset data dummy: `php artisan migrate:fresh --seed` (hanya di lokal)
+- Panel admin: http://localhost:8010/admin — akun lokal dari `.env` (`ADMIN_EMAIL` / `ADMIN_PASSWORD`)
+
+## Catatan lingkungan lokal
+- Windows + XAMPP: PHP 8.4, MariaDB 10.4 (`D:\xampp\mysql\bin\mysql.exe`, user root tanpa password), DB `sema_uin`.
+- Jalankan `composer require` dengan constraint `^` lewat Bash, bukan PowerShell: `composer.bat` lewat cmd membuang `^`
+  sehingga `^4.0` terbaca sebagai versi pas `4.0.0`.
+- Session memakai driver `file`, bukan `database` (tabel `sessions` menyimpan IP mentah — melanggar aturan anonimitas).
+- Livewire + Alpine di-bundle lewat `resources/js/app.js` (ESM) dengan `@livewireScriptConfig`. Daftarkan
+  `Alpine.data`/direktif di sana, jangan import Alpine terpisah.
