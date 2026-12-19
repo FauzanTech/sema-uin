@@ -1,0 +1,71 @@
+# CLAUDE.md — Website Resmi SEMA [NAMA UIN]
+
+File ini dibaca otomatis oleh Claude Code di setiap sesi. Isinya aturan tetap proyek.
+Ganti semua teks dalam [KURUNG SIKU] sebelum mulai.
+
+## Identitas proyek
+- Website resmi SEMA (Senat Mahasiswa) [NAMA UIN]. Berdiri sendiri, tidak digabung dengan BEM.
+- SEMA = lembaga legislatif mahasiswa: menyerap aspirasi, membuat regulasi, mengawasi eksekutif (BEM), penyeimbang.
+- Karakter: kredibel, transparan, terpercaya, segar, tidak kaku. Fokus: keterbukaan informasi, produk hukum, suara mahasiswa.
+- Pengguna: mahasiswa (Gen Z, mayoritas HP), pengurus ormawa, dosen/pimpinan, auditor.
+- Bahasa UI: Indonesia, tegas, jelas, sopan sesuai nilai kampus Islam.
+- Warna identitas (disetujui Tahap 1, referensi lengkap: `docs/design-preview.html`):
+  - Utama "Hijau Senat": terang `#0F5132` (hover `#0B3D26`, soft `#E4EFE8`), gelap `#6FCF97` (hover `#8EDBAE`, soft `#12291C`)
+  - Aksen "Emas Palu": `#C9A227` (gelap `#E5C35A`), soft `#FBF3D9` / `#2E2410`. Emas TIDAK untuk teks di latar terang (2,42:1); untuk teks emas pakai `#80620C`
+  - Netral terang: bg `#F7F5EF`, surface `#FFFFFF`, surface-2 `#EFECE3`, line `#DDD8CB`, line-strong `#8C887C`, ink `#1A1F1C`, ink-muted `#545D57`
+  - Netral gelap: bg `#0D1210`, surface `#141B17`, surface-2 `#1B241F`, line `#26312B`, line-strong `#6B7A71`, ink `#E7ECE9`, ink-muted `#A2ADA6`
+  - Font (Bunny Fonts): Fraunces (heading), Plus Jakarta Sans (body), JetBrains Mono (nomor dokumen & kode tiket)
+- Tingkat SEMA: [Universitas saja / Universitas + Fakultas]
+- Komisi: [contoh: Komisi A (Hukum & Regulasi), Komisi B (Pengawasan), Komisi C (Aspirasi & Advokasi)]
+- Hosting target: [shared hosting cPanel / VPS]
+
+## Tech stack (wajib)
+- Laravel 12, PHP 8.3+, MySQL
+- Livewire 3 + Alpine.js (bawaan Livewire), Vite
+- Tailwind CSS 4, CSS-first via `@theme` di `resources/css/app.css`. JANGAN buat `tailwind.config.js`.
+- Admin: Filament 4 (memakai Tailwind 4, jadi tidak bentrok dengan frontend). Jangan pakai Filament 3.
+- spatie/laravel-permission, spatie/laravel-activitylog, Pest
+- Animasi: CSS native + Alpine + IntersectionObserver. GSAP hanya jika benar-benar perlu, dan jelaskan alasannya dulu.
+
+## Gaya desain
+- Modern, bersih, berwibawa, lebih tenang dari BEM. Bukan template pemerintahan, bukan ramai.
+- Heading tegas dan ekspresif; body sangat mudah dibaca (banyak dokumen dan teks panjang).
+- Palet: 1 warna utama + 1 aksen + netral, dengan dark mode. Tanpa gradient ungu generik, tanpa glow berlebihan.
+- Layout: bento grid, kartu sudut membulat, whitespace lega, mobile-first, tabel/daftar dokumen responsif.
+- Animasi boleh: fade/slide-up saat scroll (300–600ms), hover kartu/tombol, `wire:navigate`, skeleton/`wire:loading`, counter angka, timeline status aspirasi.
+- Animasi dilarang: parallax berat, partikel, animasi loop tanpa henti, teks berjalan, elemen melayang.
+- Wajib: `prefers-reduced-motion`, kontras WCAG AA, fokus keyboard terlihat, alt text.
+
+## Arsitektur & konvensi kode
+- Satu Livewire component per fitur. Blade component reusable: button, card, section, badge, timeline, data-table.
+- Logika bisnis di `app/Actions` atau `app/Services`, bukan di component/controller.
+- Validasi form Livewire memakai Form Object (`app/Livewire/Forms`).
+- Setiap model: migration + factory + seeder dengan data dummy realistis (nama, judul regulasi, aspirasi bernuansa kampus).
+- Eager loading untuk menghindari N+1. Index DB di kolom yang sering difilter (regulasi: jenis, tahun, status, slug; aspirasi: kode_tiket, status, komisi_id).
+- Upload PDF: validasi mime + ukuran, disk terpisah, nama file acak/aman. Gambar dikonversi ke WebP.
+- SEO: meta dinamis, Open Graph, sitemap, slug ramah URL.
+- Performa: lazy loading, `wire:lazy`, cache query. Target Lighthouse > 90.
+
+## Keamanan (tidak boleh dilanggar)
+- CSRF aktif, rate limiting di form publik, honeypot di form aspirasi.
+- Anonimitas pengirim aspirasi dijaga: JANGAN simpan IP mentah. Simpan hash (HMAC dengan app key) bila perlu untuk throttle.
+- Aspirasi anonim tidak boleh menyimpan nama/email/NIM.
+- Otorisasi lewat Policy. Admin Komisi hanya melihat aspirasi komisinya sendiri.
+- Catatan internal aspirasi tidak pernah tampil di halaman publik.
+
+## Role admin
+Super Admin, Pimpinan, Admin Komisi (hanya aspirasi komisinya), Sekretaris (regulasi & sidang), Humas (berita & galeri).
+Audit log (activitylog) untuk perubahan regulasi dan status aspirasi.
+
+## Cara kerja dengan Claude
+- Kerjakan bertahap sesuai `docs/ROADMAP.md`. Selesaikan satu tahap, lalu BERHENTI dan tunggu konfirmasi.
+- Untuk tahap yang mengubah banyak file, buat rencana dulu sebelum menulis kode.
+- Setelah menulis kode: jalankan `php artisan test` dan `npm run build`; perbaiki sampai lolos.
+- Tulis penjelasan singkat untuk keputusan penting di akhir tiap tahap.
+- Jangan menjalankan perintah yang menghapus database produksi atau file di luar folder proyek.
+
+## Perintah penting
+- Dev server: `composer run dev`
+- Test: `php artisan test` (Pest)
+- Build aset: `npm run build`
+- Reset data dummy: `php artisan migrate:fresh --seed` (hanya di lokal)
