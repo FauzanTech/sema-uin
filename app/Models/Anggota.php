@@ -2,7 +2,10 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\SlugOtomatis;
+use App\Observers\KonversiGambarWebp;
 use Database\Factories\AnggotaFactory;
+use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -11,10 +14,15 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
+#[ObservedBy(KonversiGambarWebp::class)]
 class Anggota extends Model
 {
     /** @use HasFactory<AnggotaFactory> */
-    use HasFactory;
+    use HasFactory, SlugOtomatis;
+
+    public const SUMBER_SLUG = 'nama';
+
+    public const KOLOM_GAMBAR = ['foto_path' => 'anggota'];
 
     protected $table = 'anggota';
 

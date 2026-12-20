@@ -168,6 +168,44 @@
     }
 }
 
+/* =========================================================
+   Konten panjang dari RichEditor (berita, notulensi, sejarah)
+   ========================================================= */
+@layer components {
+    .prose-sema {
+        font-size: 1.0625rem;
+        line-height: 1.8;
+        color: var(--ink);
+        max-width: 68ch;
+    }
+    .prose-sema > * + * { margin-top: 1.1em; }
+    .prose-sema h2 { font-size: 1.75rem; margin-top: 1.8em; }
+    .prose-sema h3 { font-size: 1.35rem; margin-top: 1.6em; }
+    .prose-sema h4 { font-family: var(--font-sans); font-size: 1.1rem; font-weight: 700; letter-spacing: 0; margin-top: 1.4em; }
+    .prose-sema a { color: var(--primary); text-decoration: underline; text-decoration-thickness: 1px; }
+    .prose-sema strong, .prose-sema b { font-weight: 700; }
+    .prose-sema ul { list-style: disc; padding-left: 1.4em; }
+    .prose-sema ol { list-style: decimal; padding-left: 1.4em; }
+    .prose-sema li + li { margin-top: .35em; }
+    .prose-sema li::marker { color: var(--accent-ink); }
+    .prose-sema blockquote {
+        border-left: 4px solid var(--accent);
+        background: var(--surface-2);
+        border-radius: 0 1rem 1rem 0;
+        padding: 1rem 1.25rem;
+        font-family: var(--font-display);
+        font-size: 1.2rem;
+        font-style: italic;
+    }
+    .prose-sema img, .prose-sema figure { border-radius: 1rem; }
+    .prose-sema figcaption { font-size: .9rem; color: var(--ink-muted); margin-top: .5rem; }
+    .prose-sema hr { border-color: var(--line); margin: 2em 0; }
+    .prose-sema code { font-family: var(--font-mono); font-size: .9em; background: var(--surface-2); padding: .1em .35em; border-radius: .35em; }
+    .prose-sema table { width: 100%; border-collapse: collapse; font-size: .95rem; display: block; overflow-x: auto; }
+    .prose-sema th, .prose-sema td { border: 1px solid var(--line); padding: .6em .8em; text-align: left; }
+    .prose-sema th { background: var(--surface-2); font-weight: 600; }
+}
+
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
         animation-duration: .01ms !important;

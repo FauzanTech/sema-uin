@@ -123,7 +123,7 @@ Satu component per fitur, di `app/Livewire`. Form memakai Form Object di `app/Li
 | `form/field`, `form/input`, `form/select`, `form/textarea`, `form/file-upload`, `form/honeypot` | Elemen form dengan label, hint, pesan error, dan `aria-describedby`. |
 | `pdf-viewer` | `<iframe>` pratinjau + tombol unduh, dengan fallback tautan di HP. |
 | `pagination` | View paginasi Livewire yang disesuaikan dengan desain. |
-| `icon/*` | Ikon SVG inline (unduh, dokumen, cari, centang, dan lain-lain). |
+| `ikon` | Ikon SVG inline: `<x-ikon name="unduh" />`. Bukan `x-icon` karena nama itu sudah dipakai blade-icons bawaan Filament. |
 
 ## 5. Lapisan logika (rencana)
 

@@ -47,6 +47,16 @@ return [
             'report' => false,
         ],
 
+        // Dokumen resmi & lampiran: di luar public/, hanya disajikan lewat controller
+        // (regulasi/laporan) atau panel admin (lampiran aspirasi, CV pendaftar).
+        'dokumen' => [
+            'driver' => 'local',
+            'root' => storage_path('app/dokumen'),
+            'visibility' => 'private',
+            'throw' => false,
+            'report' => false,
+        ],
+
         's3' => [
             'driver' => 's3',
             'key' => env('AWS_ACCESS_KEY_ID'),

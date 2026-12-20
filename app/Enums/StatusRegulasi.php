@@ -2,11 +2,14 @@
 
 namespace App\Enums;
 
+use App\Enums\Concerns\HasBadgeColor;
 use App\Enums\Concerns\HasOptions;
+use Filament\Support\Contracts\HasColor;
+use Filament\Support\Contracts\HasLabel;
 
-enum StatusRegulasi: string
+enum StatusRegulasi: string implements HasColor, HasLabel
 {
-    use HasOptions;
+    use HasBadgeColor, HasOptions;
 
     case Draf = 'draf';
     case Pembahasan = 'pembahasan';

@@ -3,23 +3,28 @@
 namespace App\Models;
 
 use App\Enums\StatusAspirasi;
+use App\Observers\BersihkanCachePublik;
 use Database\Factories\AspirasiFactory;
+use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Spatie\Activitylog\Models\Concerns\LogsActivity;
+use Spatie\Activitylog\Support\LogOptions;
 
 /**
  * Anonimitas: model ini tidak punya kolom IP/hash IP. Identitas pengirim
  * (nama/email/NIM) WAJIB null bila is_anonim = true — dipaksa di sini
  * (saving) dan di Action KirimAspirasi (Tahap 4b).
  */
+#[ObservedBy(BersihkanCachePublik::class)]
 class Aspirasi extends Model
 {
     /** @use HasFactory<AspirasiFactory> */
-    use HasFactory, SoftDeletes;
+    use HasFactory, LogsActivity, SoftDeletes;
 
     protected $table = 'aspirasi';
 
@@ -68,6 +73,34 @@ class Aspirasi extends Model
     public function komisi(): BelongsTo
     {
         return $this->belongsTo(Komisi::class);
+    }
+
+    public function lampiran(): HasMany
+    {
+        return $this->hasMany(AspirasiLampiran::class);
+    }
+
+    public function tanggapan(): HasMany
+    {
+        return $this->hasMany(AspirasiTanggapan::class)->latest();
+    }
+
+    public function tanggapanPublik(): HasMany
+    {
+        return $this->hasMany(AspirasiTanggapan::class)->publik()->oldest();
+    }
+
+    /**
+     * Audit log hanya mencatat kolom alur kerja. Identitas pengirim dan isi
+     * aspirasi tidak pernah masuk activity_log.
+     */
+    public function getActivitylogOptions(): LogOptions
+    {
+        return LogOptions::defaults()
+            ->useLogName('aspirasi')
+            ->logOnly(['status', 'komisi_id', 'is_publik', 'ringkasan_publik'])
+            ->logOnlyDirty()
+            ->dontLogEmptyChanges();
     }
 
     public function riwayatStatus(): HasMany

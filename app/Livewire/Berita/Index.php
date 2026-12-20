@@ -1,0 +1,58 @@
+<?php
+
+namespace App\Livewire\Berita;
+
+use App\Enums\KategoriBerita;
+use App\Models\Berita;
+use Livewire\Attributes\Layout;
+use Livewire\Attributes\Url;
+use Livewire\Component;
+use Livewire\WithPagination;
+
+#[Layout('components.layouts.app')]
+class Index extends Component
+{
+    use WithPagination;
+
+    #[Url(except: '')]
+    public string $q = '';
+
+    #[Url(except: '')]
+    public string $kategori = '';
+
+    public function updated(string $properti): void
+    {
+        if (in_array($properti, ['q', 'kategori'], true)) {
+            $this->resetPage();
+        }
+    }
+
+    public function setKategori(string $k): void
+    {
+        $this->kategori = $this->kategori === $k ? '' : $k;
+        $this->resetPage();
+    }
+
+    public function render()
+    {
+        $kolom = ['id', 'judul', 'slug', 'kategori', 'ringkasan', 'isi', 'cover_path', 'cover_alt', 'published_at', 'status'];
+        $filterAktif = trim($this->q) !== '' || $this->kategori !== '';
+
+        $utama = ! $filterAktif && $this->getPage() === 1
+            ? Berita::query()->terbit()->latest('published_at')->first($kolom)
+            : null;
+
+        $daftar = Berita::query()
+            ->terbit()
+            ->cari($this->q)
+            ->when(KategoriBerita::tryFrom($this->kategori), fn ($q, $k) => $q->where('kategori', $k))
+            ->when($utama, fn ($q) => $q->whereKeyNot($utama->id))
+            ->latest('published_at')
+            ->paginate(9, $kolom);
+
+        return view('livewire.berita.index', ['utama' => $utama, 'daftar' => $daftar])->layoutData([
+            'title' => 'Berita & Siaran Pers',
+            'description' => 'Kabar terbaru Senat Mahasiswa: hasil sidang, pengumuman, siaran pers, dan opini.',
+        ]);
+    }
+}

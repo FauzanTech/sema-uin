@@ -4,6 +4,8 @@ namespace App\Enums\Concerns;
 
 /**
  * Helper bersama untuk enum yang memiliki label().
+ * getLabel() memenuhi kontrak Filament HasLabel, sehingga Select/TextColumn
+ * di panel admin otomatis memakai label Indonesia.
  */
 trait HasOptions
 {
@@ -23,5 +25,10 @@ trait HasOptions
         }
 
         return $options;
+    }
+
+    public function getLabel(): ?string
+    {
+        return $this->label();
     }
 }

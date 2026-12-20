@@ -3,8 +3,9 @@
 namespace App\Enums;
 
 use App\Enums\Concerns\HasOptions;
+use Filament\Support\Contracts\HasLabel;
 
-enum JenisSidang: string
+enum JenisSidang: string implements HasLabel
 {
     use HasOptions;
 

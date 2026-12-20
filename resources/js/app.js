@@ -7,11 +7,12 @@
  */
 import { Livewire, Alpine } from '../../vendor/livewire/livewire/dist/livewire.esm';
 import theme from './theme';
-import { registerReveal } from './animations/reveal';
+import { registerReveal, registerRevealMorphFix } from './animations/reveal';
 import { registerCounter } from './animations/counter';
 
 Alpine.store('theme', theme);
 registerReveal(Alpine);
 registerCounter(Alpine);
+registerRevealMorphFix(Livewire);
 
 Livewire.start();

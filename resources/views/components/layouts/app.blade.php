@@ -1,6 +1,9 @@
 @props([
     'title' => null,
     'description' => null,
+    'type' => 'website',
+    'image' => null,
+    'noindex' => false,
 ])
 
 <!DOCTYPE html>
@@ -24,7 +27,8 @@
         })();
     </script>
 
-    <x-seo :title="$title" :description="$description" />
+    <x-seo :title="$title" :description="$description" :type="$type" :image="$image" :noindex="$noindex" />
+    <link rel="alternate" type="application/xml" title="Sitemap" href="{{ url('/sitemap.xml') }}">
 
     <meta name="theme-color" content="#F7F5EF" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#0D1210" media="(prefers-color-scheme: dark)">

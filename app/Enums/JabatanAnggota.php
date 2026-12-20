@@ -3,8 +3,9 @@
 namespace App\Enums;
 
 use App\Enums\Concerns\HasOptions;
+use Filament\Support\Contracts\HasLabel;
 
-enum JabatanAnggota: string
+enum JabatanAnggota: string implements HasLabel
 {
     use HasOptions;
 

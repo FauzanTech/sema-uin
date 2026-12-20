@@ -1,5 +1,20 @@
 # Roadmap & Prompt per Tahap — Website SEMA
 
+## Status
+
+| Tahap | Status |
+|---|---|
+| 1 Konsep desain | ✅ |
+| 2 ERD, route, komponen | ✅ |
+| 3 Setup proyek | ✅ |
+| 4a Beranda | ✅ |
+| 4b Kotak Aspirasi (stepper 3 langkah, honeypot, rate limit HMAC, lampiran WebP) | ✅ |
+| 5 Lacak tiket, aspirasi publik, arsip regulasi + PDF, sidang (kalender) + notulensi, Tentang, Struktur (bagan), Komisi, Pengawasan, Berita, Rekrutmen multi-step, Galeri, Kontak | ✅ |
+| 6 Filament: 17 resource, policy 5 role, audit log read-only, dasbor | ✅ |
+| 7 SEO (meta, OG, JSON-LD, sitemap), cache, 134 test Pest, `docs/DEPLOY.md` | ✅ |
+
+Sisa pekerjaan non-kode: isi konten asli (logo, foto, PDF), placeholder identitas di `.env` (`SEMA_*`), dan deploy.
+
 Simpan file ini di `docs/ROADMAP.md`. Tempel prompt tiap tahap ke Claude Code satu per satu.
 Mulai sesi baru (`/clear`) setiap ganti tahap supaya konteks tetap bersih; CLAUDE.md tetap terbaca.
 Untuk tahap besar, tekan Shift+Tab sampai masuk "plan mode" supaya Claude menyusun rencana dulu sebelum mengubah file.

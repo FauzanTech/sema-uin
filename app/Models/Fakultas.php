@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\SlugOtomatis;
 use Database\Factories\FakultasFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -10,7 +11,9 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class Fakultas extends Model
 {
     /** @use HasFactory<FakultasFactory> */
-    use HasFactory;
+    use HasFactory, SlugOtomatis;
+
+    public const SUMBER_SLUG = 'nama';
 
     protected $table = 'fakultas';
 

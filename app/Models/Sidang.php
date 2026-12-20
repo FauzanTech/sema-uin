@@ -4,17 +4,22 @@ namespace App\Models;
 
 use App\Enums\JenisSidang;
 use App\Enums\StatusSidang;
+use App\Models\Concerns\SlugOtomatis;
+use App\Observers\BersihkanCachePublik;
 use Database\Factories\SidangFactory;
+use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
+#[ObservedBy(BersihkanCachePublik::class)]
 class Sidang extends Model
 {
     /** @use HasFactory<SidangFactory> */
-    use HasFactory;
+    use HasFactory, SlugOtomatis;
 
     protected $table = 'sidang';
 
@@ -47,6 +52,24 @@ class Sidang extends Model
     public function regulasi(): HasMany
     {
         return $this->hasMany(Regulasi::class);
+    }
+
+    public function notulensi(): HasOne
+    {
+        return $this->hasOne(Notulensi::class);
+    }
+
+    public function galeri(): HasMany
+    {
+        return $this->hasMany(Galeri::class);
+    }
+
+    public function scopeArsip(Builder $query): void
+    {
+        $query->where(fn (Builder $q) => $q
+            ->where('status', StatusSidang::Selesai)
+            ->orWhere('mulai_at', '<', now()->startOfDay()))
+            ->orderByDesc('mulai_at');
     }
 
     public function scopeTerbit(Builder $query): void
