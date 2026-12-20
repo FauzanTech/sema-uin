@@ -10,7 +10,12 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        $this->call(RoleSeeder::class);
+        $this->call([
+            RoleSeeder::class,
+            OrganisasiSeeder::class,
+            SidangRegulasiSeeder::class,
+            AspirasiSeeder::class,
+        ]);
 
         // Akun Super Admin awal untuk lokal. Kredensial dari .env (ADMIN_EMAIL/ADMIN_PASSWORD).
         // Di produksi, buat akun lewat tinker dan ganti password segera.

@@ -46,9 +46,14 @@ erDiagram
     periode {
         bigint id PK
         string nama "contoh: 2026/2027"
+        string slug UK "2026-2027, untuk ?periode="
+        string tema "tagline kepengurusan"
         date mulai
         date selesai
         boolean is_aktif "index"
+        text sambutan_ketua
+        string foto_bersama_path "WebP, disk public"
+        string foto_bersama_caption "juga alt text"
     }
     komisi {
         bigint id PK

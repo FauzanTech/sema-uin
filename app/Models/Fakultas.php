@@ -1,0 +1,28 @@
+<?php
+
+namespace App\Models;
+
+use Database\Factories\FakultasFactory;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+
+class Fakultas extends Model
+{
+    /** @use HasFactory<FakultasFactory> */
+    use HasFactory;
+
+    protected $table = 'fakultas';
+
+    protected $fillable = ['nama', 'singkatan', 'slug'];
+
+    public function anggota(): HasMany
+    {
+        return $this->hasMany(Anggota::class);
+    }
+
+    public function aspirasi(): HasMany
+    {
+        return $this->hasMany(Aspirasi::class);
+    }
+}
