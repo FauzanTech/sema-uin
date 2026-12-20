@@ -44,12 +44,12 @@ describe('pengurus', function () {
     it('menampilkan pimpinan, sambutan ketua, dan tema periode', function () {
         $ketua = Keanggotaan::factory()->jabatan(JabatanAnggota::Ketua)
             ->for($this->periode)
-            ->for(Anggota::factory()->state(['nama' => 'Nurul Aisyah Putri', 'bio' => 'Bio singkat ketua.']))
+            ->for(Anggota::factory()->state(['nama' => 'Nurul Aisyah Putri', 'kutipan' => 'Kutipan singkat ketua.']))
             ->create();
 
         $this->get('/')
             ->assertSee('Nurul Aisyah Putri')
-            ->assertSee('Bio singkat ketua.')
+            ->assertSee('Kutipan singkat ketua.')
             ->assertSee('Paragraf kedua sambutan.')
             ->assertSee('Mendengar, Mengawal, Membuktikan')
             ->assertSee('Ketua Senat Mahasiswa');
@@ -76,7 +76,7 @@ describe('pengurus', function () {
             ->for(Anggota::factory()->state(['nama' => 'Siti Khadijah']))->create();
 
         $this->get('/')
-            ->assertSee('segera hadir')
+            ->assertDontSee('class="duotone', false)
             ->assertSee('SK');
     });
 

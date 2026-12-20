@@ -2,6 +2,7 @@
 
 use App\Livewire\Kontak;
 use App\Livewire\Rekrutmen\Daftar;
+use App\Models\Anggota;
 use App\Models\Berita;
 use App\Models\Fakultas;
 use App\Models\Galeri;
@@ -39,7 +40,7 @@ describe('dengan data seeder lengkap', function () {
     });
 
     it('menampilkan konten halaman Tentang dari admin', function () {
-        $this->get('/tentang')->assertSee('Tiga fungsi, satu tujuan')->assertSee('Makna filosofi logo')->assertSee('Hijau Senat');
+        $this->get('/tentang')->assertSeeText('Tiga fungsi, satu tujuan')->assertSeeText('Makna filosofi logo')->assertSee('Hijau Senat');
     });
 
     it('menyembunyikan berita draf', function () {
@@ -104,4 +105,35 @@ it('menolak pendaftaran saat rekrutmen ditutup', function () {
     $rek = Rekrutmen::factory()->create(['buka_at' => now()->subMonth(), 'tutup_at' => now()->subDay()]);
 
     $this->get('/rekrutmen/'.$rek->slug.'/daftar')->assertOk()->assertSee('Pendaftaran sedang tidak dibuka');
+});
+
+describe('panggung pengurus', function () {
+    beforeEach(function () {
+        Storage::fake('public');
+        $this->seed(DatabaseSeeder::class);
+    });
+
+    it('menampilkan panggung pengurus dengan perkenalan, isu, dan jejak jabatan', function () {
+        $a = Anggota::query()->where('slug', 'muhammad-rizky-ramadhan')->firstOrFail();
+
+        $this->get('/pengurus/'.$a->slug)->assertOk()
+            ->assertSeeText('Halo, aku Rizky')
+            ->assertSee($a->kutipan)
+            ->assertSee('#'.$a->fokus[0])
+            ->assertSee('Jejak di SEMA')
+            ->assertSee('Ketua Komisi');
+    });
+
+    it('menautkan setiap pengurus dari halaman struktur dan beranda', function () {
+        $slug = Anggota::query()->where('slug', 'annisa-fitriani')->value('slug');
+
+        $this->get('/struktur')->assertOk()->assertSee(route('pengurus.tampil', $slug), false)->assertSee('Masuk panggung');
+        $this->get('/')->assertOk()->assertSee(route('pengurus.tampil', $slug), false);
+    });
+
+    it('mengembalikan 404 untuk orang yang tidak pernah menjabat', function () {
+        $a = Anggota::factory()->create();
+
+        $this->get('/pengurus/'.$a->slug)->assertNotFound();
+    });
 });

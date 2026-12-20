@@ -39,3 +39,11 @@ it('menandai menu aktif dengan aria-current', function () {
     $this->get('/')
         ->assertSee('aria-current="page"', false);
 });
+
+it('memasang splash sekali per sesi dan melewatinya untuk reduced-motion', function () {
+    $html = $this->get('/')->getContent();
+
+    expect($html)->toContain('class="splash-layar"')
+        ->toContain("sessionStorage.getItem('sema-splash')")
+        ->toContain('prefers-reduced-motion: reduce');
+});

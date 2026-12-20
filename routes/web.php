@@ -18,6 +18,7 @@ Route::get('/', Livewire\Beranda::class)->name('beranda');
 Route::get('/tentang', Livewire\Tentang::class)->name('tentang');
 Route::get('/struktur', Livewire\Struktur\Index::class)->name('struktur');
 Route::get('/komisi/{komisi:slug}', Livewire\Komisi\Tampil::class)->name('komisi.tampil');
+Route::get('/pengurus/{anggota:slug}', Livewire\Pengurus\Tampil::class)->name('pengurus.tampil');
 
 // Aspirasi
 Route::get('/aspirasi', Livewire\Aspirasi\Kirim::class)->name('aspirasi.kirim');

@@ -12,6 +12,7 @@ Kolom "Handler": `LW` = Livewire full-page component, `Ctrl` = controller biasa 
 | GET | `/` | `beranda` | LW `Beranda` | Statistik di-cache 10 menit. |
 | GET | `/tentang` | `tentang` | LW `Halaman\Tampil` | Dari tabel `halaman` (slug `tentang`). |
 | GET | `/struktur` | `struktur` | LW `Struktur\Index` | `?periode=2026-2027` via `#[Url]`. |
+| GET | `/pengurus/{anggota:slug}` | `pengurus.tampil` | LW `Pengurus\Tampil` | Panggung pengurus: perkenalan, isu, fun fact, jejak jabatan, rekan satu tim. 404 bila tidak pernah menjabat. |
 | GET | `/komisi/{komisi:slug}` | `komisi.tampil` | LW `Komisi\Tampil` | Anggota, tugas, dan jumlah aspirasi yang ditangani. |
 | GET | `/aspirasi` | `aspirasi.kirim` | LW `Aspirasi\Kirim` | Form. Throttle `aspirasi`. |
 | GET | `/aspirasi/lacak` | `aspirasi.lacak` | LW `Aspirasi\Lacak` | Kode tiket **tidak** masuk URL. Throttle `lacak`. |

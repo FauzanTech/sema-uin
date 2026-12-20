@@ -70,7 +70,7 @@
             <figure x-data x-reveal class="relative overflow-hidden rounded-card bg-primary p-8 text-on-primary sm:p-10 lg:col-span-5">
                 <span aria-hidden="true" class="pointer-events-none absolute -right-14 -bottom-14 size-56 rounded-full border-2 border-accent/50"></span>
                 <p class="text-sm font-bold tracking-wide text-accent">VISI</p>
-                <blockquote class="mt-4 font-display text-[clamp(1.6rem,3vw,2.2rem)] leading-snug font-medium italic">“{{ $b('visi', 'Senat Mahasiswa yang aspiratif, kredibel, dan transparan.') }}”</blockquote>
+                <blockquote class="mt-4 font-serif text-[clamp(1.6rem,3vw,2.2rem)] leading-snug font-medium italic">“{{ $b('visi', 'Senat Mahasiswa yang aspiratif, kredibel, dan transparan.') }}”</blockquote>
             </figure>
             <ol class="grid gap-4 lg:col-span-7">
                 @foreach ($misi as $i => $m)

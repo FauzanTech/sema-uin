@@ -28,7 +28,33 @@ class Anggota extends Model
 
     protected $fillable = [
         'nama', 'slug', 'fakultas_id', 'prodi', 'angkatan', 'foto_path', 'bio', 'instagram',
+        'kutipan', 'fokus', 'fakta_unik', 'tiktok', 'linkedin',
     ];
+
+    protected function casts(): array
+    {
+        return ['fokus' => 'array', 'angkatan' => 'integer'];
+    }
+
+    /** Nama depan untuk sapaan singkat ("Halo, aku Rizky"). */
+    public function namaPanggilan(): string
+    {
+        $kata = collect(explode(' ', Str::squish($this->nama)))
+            ->reject(fn ($k) => in_array(Str::lower($k), ['muhammad', 'muh.', 'moh.', 'm.', 'siti', 'nurul', 'ahmad'], true))
+            ->values();
+
+        return $kata->first() ?? $this->nama;
+    }
+
+    /** @return array<string, string> label => url */
+    public function tautanSosial(): array
+    {
+        return array_filter([
+            'Instagram' => $this->instagram ? 'https://instagram.com/'.ltrim($this->instagram, '@') : null,
+            'TikTok' => $this->tiktok ? 'https://tiktok.com/@'.ltrim($this->tiktok, '@') : null,
+            'LinkedIn' => $this->linkedin ? (str_starts_with($this->linkedin, 'http') ? $this->linkedin : 'https://linkedin.com/in/'.$this->linkedin) : null,
+        ]);
+    }
 
     public function fakultas(): BelongsTo
     {

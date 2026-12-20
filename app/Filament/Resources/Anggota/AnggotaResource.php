@@ -11,6 +11,7 @@ use Filament\Actions\EditAction;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\Select;
+use Filament\Forms\Components\TagsInput;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Resources\Resource;
@@ -53,6 +54,16 @@ class AnggotaResource extends Resource
                 TextInput::make('instagram')->prefix('@')->maxLength(60),
                 Textarea::make('bio')->rows(3)->maxLength(500)->columnSpanFull(),
             ]),
+            Section::make('Panggung')
+                ->description('Tampil di halaman Struktur dan halaman profil pengurus. Tulis santai, seperti memperkenalkan diri ke teman baru.')
+                ->columnSpan(2)->columns(2)->schema([
+                    TextInput::make('kutipan')->label('Kalimat perkenalan / motto')->maxLength(200)->columnSpanFull()
+                        ->placeholder('Suara mahasiswa nggak boleh berhenti di grup WhatsApp.'),
+                    TagsInput::make('fokus')->label('Isu yang dikawal')->placeholder('Ketik lalu Enter')->columnSpanFull(),
+                    TextInput::make('fakta_unik')->label('Fun fact')->maxLength(160)->columnSpanFull(),
+                    TextInput::make('tiktok')->prefix('@')->maxLength(60),
+                    TextInput::make('linkedin')->label('LinkedIn (username atau URL)')->maxLength(120),
+                ]),
             Section::make('Foto')->columnSpan(1)->schema([
                 FileUpload::make('foto_path')->hiddenLabel()->image()->avatar()->imageEditor()->disk('public')->directory('anggota')
                     ->maxSize(config('sema.upload.gambar'))->helperText('Rasio 4:5 disarankan. Dikonversi ke WebP.'),

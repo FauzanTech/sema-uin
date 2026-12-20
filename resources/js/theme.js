@@ -6,11 +6,11 @@
  * mengurus toggle dan menjaga class tetap benar setelah wire:navigate.
  */
 const KEY = 'theme';
-const media = window.matchMedia('(prefers-color-scheme: dark)');
 
+// Identitas visual utama adalah mode gelap; mode terang tetap tersedia lewat tombol.
 function preferred() {
     const saved = localStorage.getItem(KEY);
-    return saved ? saved === 'dark' : media.matches;
+    return saved ? saved === 'dark' : true;
 }
 
 function apply(dark) {
@@ -27,12 +27,6 @@ const theme = {
     },
 };
 
-// Ikuti pengaturan sistem selama pengguna belum memilih manual.
-media.addEventListener('change', (e) => {
-    if (localStorage.getItem(KEY)) return;
-    theme.dark = e.matches;
-    apply(e.matches);
-});
 
 // wire:navigate mengganti isi halaman; pastikan class tetap konsisten.
 document.addEventListener('livewire:navigated', () => apply(preferred()));

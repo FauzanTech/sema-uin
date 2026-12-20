@@ -21,26 +21,35 @@
         (function () {
             var d = document.documentElement;
             var s = localStorage.getItem('theme');
-            var dark = s ? s === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+            var dark = s ? s === 'dark' : true; // gelap sebagai bawaan
             d.classList.toggle('dark', dark);
             d.classList.add('js');
+            // Splash hanya sekali per sesi dan tidak untuk pengguna reduced-motion.
+            try {
+                if (!sessionStorage.getItem('sema-splash') && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                    d.classList.add('splash');
+                    sessionStorage.setItem('sema-splash', '1');
+                    setTimeout(function () { d.classList.remove('splash'); }, 2400);
+                }
+            } catch (e) {}
         })();
     </script>
 
     <x-seo :title="$title" :description="$description" :type="$type" :image="$image" :noindex="$noindex" />
     <link rel="alternate" type="application/xml" title="Sitemap" href="{{ url('/sitemap.xml') }}">
 
-    <meta name="theme-color" content="#F7F5EF" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#0D1210" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#050E09">
     <link rel="icon" href="{{ asset('favicon.ico') }}">
 
     <link rel="preconnect" href="https://fonts.bunny.net" crossorigin>
-    <link rel="stylesheet" href="https://fonts.bunny.net/css?family=fraunces:500,500i,600,700|plus-jakarta-sans:400,400i,500,600,700|jetbrains-mono:500&display=swap">
+    <link rel="stylesheet" href="https://fonts.bunny.net/css?family=inter-tight:400,600,800,900|fraunces:500i,600i|plus-jakarta-sans:400,400i,500,600,700|jetbrains-mono:500&display=swap">
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @livewireStyles
 </head>
-<body class="min-h-dvh flex flex-col">
+<body class="grain min-h-dvh flex flex-col">
+    <x-splash />
+
     <a href="#konten"
        class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-full focus:bg-primary focus:px-4 focus:py-2 focus:text-on-primary focus:font-semibold">
         Lewati ke konten utama

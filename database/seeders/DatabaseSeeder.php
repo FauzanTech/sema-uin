@@ -32,6 +32,7 @@ class DatabaseSeeder extends Seeder
             SidangRegulasiSeeder::class,
             AspirasiSeeder::class,
             KontenSeeder::class,
+            ProfilPanggungSeeder::class,
             AkunDemoSeeder::class,
         ]);
     }
