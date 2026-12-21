@@ -36,7 +36,7 @@ SEMA_ALAMAT="..."
 SEMA_INSTAGRAM=https://instagram.com/...
 ```
 
-Jangan isi `ADMIN_PASSWORD` di produksi. Seeder akun admin & akun demo hanya berjalan di lokal.
+Jangan isi `ADMIN_PASSWORD` di produksi. Seeder akun admin hanya berjalan di lokal.
 
 ## 3. VPS (Ubuntu + Nginx)
 
@@ -45,18 +45,15 @@ git clone https://github.com/FauzanTech/sema-uin.git /var/www/sema && cd /var/ww
 composer install --no-dev --optimize-autoloader
 cp .env.example .env && nano .env && php artisan key:generate
 php artisan migrate --force
-php artisan db:seed --class=RoleSeeder --force
 php artisan storage:link
 php artisan optimize && php artisan filament:optimize
 chown -R www-data:www-data storage bootstrap/cache
 ```
 
-Buat Super Admin pertama:
+Buat satu-satunya akun admin (perintah yang sama dipakai untuk mengganti email/kata sandi nanti):
 
 ```bash
-php artisan tinker
->>> $u = App\Models\User::create(['name' => 'Super Admin', 'email' => 'admin@...', 'password' => 'GANTI-SANDI-KUAT']);
->>> $u->assignRole('super_admin');
+php artisan sema:admin
 ```
 
 Nginx: `root /var/www/sema/public;`, `try_files $uri $uri/ /index.php?$query_string;`, dan
@@ -73,7 +70,7 @@ Nginx: `root /var/www/sema/public;`, `try_files $uri $uri/ /index.php?$query_str
 2. Salin isi `public/` (termasuk `public/build`) ke `~/public_html`.
 3. Edit `~/public_html/index.php`: ganti `__DIR__.'/../` menjadi `__DIR__.'/../sema/`.
 4. Buat database lewat **MySQL Databases**, isi `.env`.
-5. Terminal cPanel (atau SSH): `cd ~/sema && php artisan migrate --force && php artisan db:seed --class=RoleSeeder --force && php artisan optimize`
+5. Terminal cPanel (atau SSH): `cd ~/sema && php artisan migrate --force && php artisan sema:admin && php artisan optimize`
 6. Symlink storage: `ln -s ~/sema/storage/app/public ~/public_html/storage`
 7. **Cron Jobs** cPanel, tiap menit: `cd ~/sema && php artisan schedule:run >> /dev/null 2>&1`
    Bila tidak bisa menjalankan queue worker, set `QUEUE_CONNECTION=sync`.
@@ -84,7 +81,7 @@ Nginx: `root /var/www/sema/public;`, `try_files $uri $uri/ /index.php?$query_str
 - Ganti `Sitemap:` di `public/robots.txt` menjadi URL lengkap, mis. `Sitemap: https://sema.uin.ac.id/sitemap.xml`, lalu daftarkan di Google Search Console.
 - Unggah logo asli ke `public/images/logo-sema.webp` (otomatis dipakai di halaman Tentang) dan `public/og-image.png` (1200×630, gambar pratinjau saat dibagikan).
 - Isi konten nyata lewat admin: Halaman → Tentang, Periode (foto bersama & sambutan), Anggota (foto), Regulasi (PDF).
-- Hapus data contoh: `php artisan migrate:fresh --force` lalu `db:seed --class=RoleSeeder` **sebelum** mengisi data asli.
+- Hapus data contoh: `php artisan migrate:fresh --force` lalu `php artisan sema:admin` **sebelum** mengisi data asli.
 
 ## 6. Backup
 

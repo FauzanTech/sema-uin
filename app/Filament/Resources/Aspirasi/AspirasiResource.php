@@ -8,7 +8,6 @@ use App\Enums\StatusAspirasi;
 use App\Enums\TipeTanggapan;
 use App\Filament\Resources\Aspirasi\Pages\ListAspirasi;
 use App\Filament\Resources\Aspirasi\Pages\ViewAspirasi;
-use App\Filament\Support\Akses;
 use App\Models\Aspirasi;
 use BackedEnum;
 use Filament\Actions\Action;
@@ -36,8 +35,7 @@ use Illuminate\Support\HtmlString;
 use UnitEnum;
 
 /**
- * Manajemen aspirasi. Admin Komisi hanya melihat aspirasi komisinya
- * (getEloquentQuery + AspirasiPolicy). Tidak ada form edit bebas: semua
+ * Manajemen aspirasi. Tidak ada form edit bebas: semua
  * perubahan lewat aksi (status, tanggapan, publikasi, pindah komisi) supaya
  * riwayat dan audit log selalu tercatat.
  */
@@ -58,17 +56,6 @@ class AspirasiResource extends Resource
     protected static string|UnitEnum|null $navigationGroup = 'Aspirasi';
 
     protected static ?int $navigationSort = 1;
-
-    public static function getEloquentQuery(): Builder
-    {
-        $query = parent::getEloquentQuery();
-
-        if (! Akses::lintasKomisi()) {
-            $query->where('komisi_id', Akses::user()?->komisi_id ?? 0);
-        }
-
-        return $query;
-    }
 
     public static function getNavigationBadge(): ?string
     {
@@ -91,7 +78,7 @@ class AspirasiResource extends Resource
                 TextColumn::make('kode_tiket')->label('Tiket')->fontFamily('mono')->copyable()->searchable()->toggleable(),
                 TextColumn::make('judul')->searchable()->limit(60)->wrap()->weight('medium'),
                 TextColumn::make('kategori.nama')->label('Kategori')->badge()->color('gray'),
-                TextColumn::make('komisi.singkatan')->label('Komisi')->badge()->visible(fn () => Akses::lintasKomisi()),
+                TextColumn::make('komisi.singkatan')->label('Komisi')->badge(),
                 TextColumn::make('fakultas.singkatan')->label('Fakultas')->placeholder('—')->toggleable(),
                 TextColumn::make('status')->badge()->sortable(),
                 IconColumn::make('is_anonim')->label('Anonim')->boolean()->trueIcon(Heroicon::LockClosed)->falseIcon(Heroicon::User),
@@ -101,7 +88,7 @@ class AspirasiResource extends Resource
             ->filters([
                 SelectFilter::make('status')->options(StatusAspirasi::class)->multiple(),
                 SelectFilter::make('kategori_id')->label('Kategori')->relationship('kategori', 'nama'),
-                SelectFilter::make('komisi_id')->label('Komisi')->relationship('komisi', 'nama')->visible(fn () => Akses::lintasKomisi()),
+                SelectFilter::make('komisi_id')->label('Komisi')->relationship('komisi', 'nama'),
                 TernaryFilter::make('is_publik')->label('Tampil publik'),
             ])
             ->recordActions([ViewAction::make()->label('Buka')])
@@ -174,7 +161,6 @@ class AspirasiResource extends Resource
                 ->label('Ubah status')
                 ->icon(Heroicon::OutlinedArrowPath)
                 ->color('primary')
-                ->authorize(fn (Aspirasi $record) => auth()->user()->can('update', $record))
                 ->fillForm(fn (Aspirasi $record) => ['status' => $record->status])
                 ->schema([
                     Select::make('status')->options(StatusAspirasi::class)->required()->live(),
@@ -194,7 +180,6 @@ class AspirasiResource extends Resource
                 ->label('Tambah tanggapan')
                 ->icon(Heroicon::OutlinedChatBubbleLeftEllipsis)
                 ->color('gray')
-                ->authorize(fn (Aspirasi $record) => auth()->user()->can('update', $record))
                 ->schema([
                     Select::make('tipe')->options(TipeTanggapan::class)->default(TipeTanggapan::Internal->value)->required()
                         ->helperText('Catatan internal hanya terlihat admin. Balasan publik terlihat oleh pengirim di halaman lacak tiket.'),
@@ -210,7 +195,6 @@ class AspirasiResource extends Resource
                 ->label('Atur publikasi')
                 ->icon(Heroicon::OutlinedGlobeAlt)
                 ->color('gray')
-                ->authorize(fn (Aspirasi $record) => auth()->user()->can('update', $record))
                 ->fillForm(fn (Aspirasi $record) => ['is_publik' => $record->is_publik, 'ringkasan_publik' => $record->ringkasan_publik])
                 ->schema([
                     Toggle::make('is_publik')->label('Tampilkan di halaman publik')
@@ -228,7 +212,6 @@ class AspirasiResource extends Resource
                 ->label('Pindah komisi')
                 ->icon(Heroicon::OutlinedArrowsRightLeft)
                 ->color('gray')
-                ->authorize(fn (Aspirasi $record) => auth()->user()->can('pindahKomisi', $record))
                 ->fillForm(fn (Aspirasi $record) => ['komisi_id' => $record->komisi_id])
                 ->schema([Select::make('komisi_id')->label('Komisi')->relationship('komisi', 'nama')->required()])
                 ->action(function (Aspirasi $record, array $data) {

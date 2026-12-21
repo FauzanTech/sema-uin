@@ -1,66 +1,56 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Website Resmi SEMA UIN
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Website Senat Mahasiswa: kotak aspirasi anonim dengan pelacakan tiket, arsip produk hukum,
+kalender sidang & notulensi, pengawasan program kerja eksekutif, berita, rekrutmen, dan
+satu panel admin.
 
-## About Laravel
+**Stack:** Laravel 12 · Livewire 3 · Tailwind CSS 4 (`@theme`, tanpa `tailwind.config.js`) ·
+Alpine.js · Filament 4 · spatie/laravel-activitylog · Pest · MySQL
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Fitur
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+| Publik | Admin (`/admin`) |
+|---|---|
+| Beranda (statistik lazy, aspirasi & regulasi terbaru, agenda) | Dasbor statistik + aspirasi terbaru |
+| Kotak Aspirasi 3 langkah (anonim, lampiran, honeypot, rate limit) | Aspirasi: ubah status, catatan internal vs balasan publik, publikasi, pindah komisi |
+| Lacak tiket dengan timeline status | Regulasi + versi PDF (SHA-256) + relasi mengubah/mencabut |
+| Aspirasi yang Ditindaklanjuti (filter, detail publik) | Sidang + notulensi, Laporan kinerja/LPJ, Pengawasan proker |
+| Arsip regulasi: pencarian, filter jenis/tahun/status, pratinjau & unduh PDF | Berita, Galeri, Halaman (Tentang: visi-misi, fungsi, filosofi logo) |
+| Sidang: kalender bulanan, daftar mendatang/arsip, notulensi | Anggota & riwayat jabatan, Komisi, Periode, Fakultas |
+| Tentang, Struktur (bagan + per komisi), profil Komisi | Rekrutmen + pendaftar (seleksi massal, unduh CV) |
+| Pengawasan (donat status, progres per bidang, dokumen LPJ) | Pesan kontak, Profil admin (ganti sandi), Audit log (read-only) |
+| Berita (pencarian live), Galeri (lightbox), Rekrutmen multi-step, Kontak | |
+| SEO: meta, Open Graph, JSON-LD, sitemap.xml, robots.txt | |
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Menjalankan di lokal
 
-## Learning Laravel
+```bash
+composer install
+npm install
+cp .env.example .env        # isi DB_*, ADMIN_PASSWORD, SEMA_*
+php artisan key:generate
+php artisan migrate --seed
+php artisan storage:link
+composer run dev            # http://localhost:8010
+```
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+Hanya ada **satu akun admin**. Di lokal dibuat oleh seeder dari `ADMIN_EMAIL` / `ADMIN_PASSWORD` di `.env`.
+Untuk membuat atau mengganti email/kata sandi admin (lokal maupun produksi): `php artisan sema:admin`.
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+## Test
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+```bash
+php artisan test
+```
 
-## Laravel Sponsors
+134 test mencakup: alur kotak aspirasi (validasi per langkah, anonimitas, honeypot, rate limit, lampiran WebP),
+lacak tiket (normalisasi, brute-force limit, catatan internal tidak bocor), halaman publik tanpa N+1,
+pencarian & filter regulasi, unduhan PDF, panel admin satu akun (akun nonaktif ditolak, akun kedua ditolak),
+audit log, sanitasi HTML, rekrutmen, kontak.
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+## Dokumen
 
-### Premium Partners
-
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
-
-## Contributing
-
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+- `CLAUDE.md` — aturan proyek
+- `docs/ROADMAP.md` — tahapan & status
+- `docs/erd.md`, `docs/routes-components.md` — desain data, route, komponen
+- `docs/DEPLOY.md` — panduan deploy (cPanel & VPS)

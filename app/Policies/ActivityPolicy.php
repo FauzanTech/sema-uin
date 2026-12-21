@@ -2,21 +2,20 @@
 
 namespace App\Policies;
 
-use App\Enums\Role;
 use App\Models\User;
 use Spatie\Activitylog\Models\Activity;
 
-/** Audit log hanya bisa dibaca; tidak ada yang boleh mengubah atau menghapus dari panel. */
+/** Audit log hanya bisa dibaca; admin pun tidak bisa mengubah atau menghapusnya dari panel. */
 class ActivityPolicy
 {
     public function viewAny(User $user): bool
     {
-        return $user->hasRole(Role::Pimpinan->value);
+        return true;
     }
 
     public function view(User $user, Activity $activity): bool
     {
-        return $this->viewAny($user);
+        return true;
     }
 
     public function create(User $user): bool

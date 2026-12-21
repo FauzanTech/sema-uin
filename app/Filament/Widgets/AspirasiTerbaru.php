@@ -16,11 +16,6 @@ class AspirasiTerbaru extends TableWidget
 
     protected static ?string $heading = 'Aspirasi terbaru';
 
-    public static function canView(): bool
-    {
-        return auth()->user()?->can('viewAny', Aspirasi::class) ?? false;
-    }
-
     public function table(Table $table): Table
     {
         return $table

@@ -24,7 +24,7 @@ Ganti semua teks dalam [KURUNG SIKU] sebelum mulai.
 - Livewire 3 + Alpine.js (bawaan Livewire), Vite
 - Tailwind CSS 4, CSS-first via `@theme` di `resources/css/app.css`. JANGAN buat `tailwind.config.js`.
 - Admin: Filament 4 (memakai Tailwind 4, jadi tidak bentrok dengan frontend). Jangan pakai Filament 3.
-- spatie/laravel-permission, spatie/laravel-activitylog, Pest
+- spatie/laravel-activitylog, Pest (tanpa paket role/permission: hanya satu admin)
 - Animasi: CSS native + Alpine + IntersectionObserver. GSAP hanya jika benar-benar perlu, dan jelaskan alasannya dulu.
 
 ## Gaya desain
@@ -50,11 +50,12 @@ Ganti semua teks dalam [KURUNG SIKU] sebelum mulai.
 - CSRF aktif, rate limiting di form publik, honeypot di form aspirasi.
 - Anonimitas pengirim aspirasi dijaga: JANGAN simpan IP mentah. Simpan hash (HMAC dengan app key) bila perlu untuk throttle.
 - Aspirasi anonim tidak boleh menyimpan nama/email/NIM.
-- Otorisasi lewat Policy. Admin Komisi hanya melihat aspirasi komisinya sendiri.
+- Panel admin hanya untuk SATU akun admin dengan akses penuh (`User::canAccessPanel` = akun aktif). Membuat user kedua dilempar `LogicException`.
 - Catatan internal aspirasi tidak pernah tampil di halaman publik.
 
-## Role admin
-Super Admin, Pimpinan, Admin Komisi (hanya aspirasi komisinya), Sekretaris (regulasi & sidang), Humas (berita & galeri).
+## Admin
+Satu akun admin saja (keputusan 21 Des 2026, menggantikan rencana 5 role). Dibuat/diubah lewat `php artisan sema:admin`;
+ganti nama, email, dan kata sandi juga bisa dari menu profil panel (`/admin/profile`). Tidak ada menu kelola pengguna.
 Audit log (activitylog) untuk perubahan regulasi dan status aspirasi.
 
 ## Cara kerja dengan Claude
@@ -71,6 +72,24 @@ Audit log (activitylog) untuk perubahan regulasi dan status aspirasi.
 - Build aset: `npm run build`
 - Reset data dummy: `php artisan migrate:fresh --seed` (hanya di lokal)
 - Panel admin: http://localhost:8010/admin — akun lokal dari `.env` (`ADMIN_EMAIL` / `ADMIN_PASSWORD`)
+
+## Revisi gaya "Gen Z" (permintaan 20 Des 2026, referensi video BEM UNS)
+Menggantikan sebagian aturan gaya di atas atas permintaan pemilik proyek:
+- Mode gelap ("Malam Senat") jadi bawaan; mode terang tetap ada lewat tombol.
+- Judul: grotesk tebal `Inter Tight` + huruf serif miring `Fraunces` (helper `App\Support\Gaya::judul`, penanda `*kata*`).
+- Boleh: splash loading sekali per sesi (`x-splash`), marquee footer (berhenti saat hover), piksel dekoratif (`x-piksel`),
+  kilau tombol (`.kilau`), kartu menyala mengikuti kursor (`.kartu-hidup`), panel akordeon (`.akordeon`), grain.
+- Pengurus punya "panggung": `/pengurus/{slug}` (Livewire `Pengurus\Tampil`), potret besar `<x-potret>` (foto hitam-putih → berwarna saat hover; tanpa foto = poster inisial + siluet). Kolom panggung di `anggota`: `kutipan`, `fokus`, `fakta_unik`, `tiktok`, `linkedin`.
+- Tetap wajib: semua animasi mati di `prefers-reduced-motion`, kontras AA, fokus keyboard terlihat.
+
+## Catatan implementasi (Tahap 4b–7)
+- Ikon: `<x-ikon name="..."/>` (daftar di `resources/views/components/ikon.blade.php`). Jangan buat `x-icon`: bentrok dengan blade-icons milik Filament.
+- Closure Filament diinjeksi berdasarkan **nama** parameter: tulis `fn (Builder $query) => ...`, `fn ($record)`, `fn ($state)`. `fn ($q)` akan menerima null.
+- HTML dari RichEditor selalu dirender lewat `App\Support\Html::bersihkan()` (allowlist DOMDocument).
+- Livewire me-morph atribut class; `x-reveal` dipulihkan oleh hook di `resources/js/animations/reveal.js`.
+- Semua rate limit form memakai kunci `AnonymityHasher` (HMAC IP) di cache; tidak ada IP di database.
+- Slug otomatis (`Models\Concerns\SlugOtomatis`), konversi WebP gambar admin (`Observers\KonversiGambarWebp`), dan pembersihan cache publik (`Observers\BersihkanCachePublik`) berjalan lewat model.
+- Satu-satunya policy: `ActivityPolicy` (audit log hanya bisa dibaca). Resource lain tanpa policy = admin boleh semua.
 
 ## Catatan lingkungan lokal
 - Windows + XAMPP: PHP 8.4, MariaDB 10.4 (`D:\xampp\mysql\bin\mysql.exe`, user root tanpa password), DB `sema_uin`.

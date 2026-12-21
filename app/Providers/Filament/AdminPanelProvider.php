@@ -28,6 +28,7 @@ class AdminPanelProvider extends PanelProvider
             ->id('admin')
             ->path('admin')
             ->login()
+            ->profile(isSimple: false) // ganti nama, email, dan kata sandi admin
             ->brandName('SEMA UIN · Admin')
             ->colors([
                 // Hijau Senat & Emas Palu (Tahap 1). Filament membangkitkan skala 50–950 dari hex.

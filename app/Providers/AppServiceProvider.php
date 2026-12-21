@@ -2,7 +2,6 @@
 
 namespace App\Providers;
 
-use App\Enums\Role;
 use App\Models\User;
 use App\Policies\ActivityPolicy;
 use App\Services\AnonymityHasher;
@@ -36,24 +35,16 @@ class AppServiceProvider extends ServiceProvider
 
         Paginator::defaultView('pagination.sema');
 
-        // Super Admin lolos semua policy kecuali yang eksplisit menolak semua orang
-        // (audit log tidak bisa diubah/dihapus siapa pun).
-        Gate::before(function (User $user, string $ability, array $args = []) {
-            $model = $args[0] ?? null;
-            $targetAudit = $model === Activity::class || $model instanceof Activity;
-
-            if ($targetAudit && ! in_array($ability, ['viewAny', 'view'], true)) {
-                return null;
-            }
-
-            return $user->hasRole(Role::SuperAdmin->value) ? true : null;
-        });
         Event::listen(Login::class, function (Login $event) {
             if ($event->user instanceof User) {
                 $event->user->forceFill(['last_login_at' => now()])->saveQuietly();
             }
         });
 
+        // Hanya satu admin dengan akses penuh, jadi penemuan policy otomatis dimatikan.
+        // File policy lama (versi multi-role) yang mungkin masih tertinggal di folder
+        // app/Policies tidak akan pernah dipakai. Satu-satunya policy: audit log hanya-baca.
+        Gate::guessPolicyNamesUsing(fn () => []);
         Gate::policy(Activity::class, ActivityPolicy::class);
 
         // Limiter route GET unduhan dokumen. Kunci = HMAC IP, bukan IP mentah.

@@ -2,20 +2,17 @@
 
 namespace App\Models;
 
-use App\Enums\Role;
 use Database\Factories\UserFactory;
 use Filament\Models\Contracts\FilamentUser;
 use Filament\Panel;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
-use Spatie\Permission\Traits\HasRoles;
 
 class User extends Authenticatable implements FilamentUser
 {
     /** @use HasFactory<UserFactory> */
-    use HasFactory, HasRoles, Notifiable;
+    use HasFactory, Notifiable;
 
     /**
      * @var list<string>
@@ -25,7 +22,6 @@ class User extends Authenticatable implements FilamentUser
         'email',
         'password',
         'is_active',
-        'komisi_id',
     ];
 
     /**
@@ -57,17 +53,24 @@ class User extends Authenticatable implements FilamentUser
     }
 
     /**
-     * Hanya akun aktif yang memiliki salah satu dari lima role admin
-     * yang boleh masuk panel. Tidak ada registrasi publik.
+     * Website ini hanya punya SATU akun admin. Membuat akun kedua ditolak;
+     * gunakan `php artisan sema:admin` untuk mengganti email/kata sandi admin.
+     */
+    protected static function booted(): void
+    {
+        static::creating(function () {
+            if (static::query()->exists()) {
+                throw new \LogicException('Hanya boleh ada satu akun admin. Ubah akun yang ada dengan: php artisan sema:admin');
+            }
+        });
+    }
+
+    /**
+     * Satu akun admin dengan akses penuh. Tidak ada registrasi publik;
+     * akun dibuat lewat `php artisan sema:admin`. Akun nonaktif ditolak.
      */
     public function canAccessPanel(Panel $panel): bool
     {
-        return $this->is_active && $this->hasAnyRole(Role::values());
-    }
-
-    /** Komisi yang dikelola (khusus role Admin Komisi). */
-    public function komisi(): BelongsTo
-    {
-        return $this->belongsTo(Komisi::class);
+        return $this->is_active;
     }
 }

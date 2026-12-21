@@ -16,7 +16,6 @@ class RingkasanSema extends StatsOverviewWidget
 
     protected function getStats(): array
     {
-        // Mengikuti cakupan resource: Admin Komisi hanya menghitung komisinya.
         $aspirasi = fn () => AspirasiResource::getEloquentQuery();
 
         $tren = collect(range(6, 0))->map(fn ($i) => $aspirasi()->whereDate('created_at', now()->subDays($i))->count())->all();

@@ -48,7 +48,6 @@ class VersiRelationManager extends RelationManager
                 Action::make('unggah')
                     ->label('Unggah versi baru')
                     ->icon(Heroicon::OutlinedArrowUpTray)
-                    ->authorize(fn () => auth()->user()->can('update', $this->getOwnerRecord()))
                     ->schema([
                         FileUpload::make('file')
                             ->label('Naskah PDF')

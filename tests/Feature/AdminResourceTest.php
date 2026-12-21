@@ -1,6 +1,5 @@
 <?php
 
-use App\Enums\Role;
 use App\Filament\Resources;
 use App\Models\Aspirasi;
 use App\Models\User;
@@ -27,11 +26,10 @@ dataset('daftar_resource', [
     'periode' => [Resources\Periode\PeriodeResource::class, false],
     'fakultas' => [Resources\Fakultas\FakultasResource::class, false],
     'rekrutmen' => [Resources\Rekrutmen\RekrutmenResource::class, true],
-    'pengguna' => [Resources\User\UserResource::class, true],
     'audit log' => [Resources\AuditLog\AuditLogResource::class, false],
 ]);
 
-it('merender halaman daftar setiap resource untuk Super Admin', function (string $resource) {
+it('merender halaman daftar setiap resource untuk admin', function (string $resource) {
     $this->actingAs($this->admin)->get($resource::getUrl('index'))->assertOk();
 })->with('daftar_resource');
 
@@ -58,18 +56,7 @@ it('merender dasbor dan halaman detail aspirasi', function () {
         ->assertSee($aspirasi->kode_tiket);
 });
 
-it('membatasi menu sesuai role', function (Role $role, array $boleh, array $tidak) {
-    $user = User::query()->whereHas('roles', fn ($q) => $q->where('name', $role->value))->firstOrFail();
-
-    foreach ($boleh as $resource) {
-        $this->actingAs($user)->get($resource::getUrl('index'))->assertOk();
-    }
-    foreach ($tidak as $resource) {
-        $this->actingAs($user)->get($resource::getUrl('index'))->assertForbidden();
-    }
-})->with([
-    'humas' => [Role::Humas, [Resources\Berita\BeritaResource::class, Resources\Galeri\GaleriResource::class], [Resources\Aspirasi\AspirasiResource::class, Resources\Regulasi\RegulasiResource::class, Resources\User\UserResource::class]],
-    'sekretaris' => [Role::Sekretaris, [Resources\Regulasi\RegulasiResource::class, Resources\Sidang\SidangResource::class], [Resources\Aspirasi\AspirasiResource::class, Resources\Berita\BeritaResource::class, Resources\AuditLog\AuditLogResource::class]],
-    'admin komisi' => [Role::AdminKomisi, [Resources\Aspirasi\AspirasiResource::class], [Resources\User\UserResource::class, Resources\Berita\BeritaResource::class]],
-    'pimpinan' => [Role::Pimpinan, [Resources\Aspirasi\AspirasiResource::class, Resources\AuditLog\AuditLogResource::class], [Resources\User\UserResource::class]],
-]);
+it('tidak menyediakan menu kelola pengguna karena hanya ada satu admin', function () {
+    expect(class_exists('App\\Filament\\Resources\\User\\UserResource'))->toBeFalse();
+    $this->actingAs($this->admin)->get('/admin')->assertOk()->assertDontSee('Pengguna Admin');
+});

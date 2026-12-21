@@ -1,10 +1,10 @@
 <?php
 
-use App\Enums\Role;
+use App\Models\Berita;
 use App\Models\User;
-use Database\Seeders\RoleSeeder;
-
-beforeEach(fn () => $this->seed(RoleSeeder::class));
+use App\Policies\ActivityPolicy;
+use Illuminate\Support\Facades\Gate;
+use Spatie\Activitylog\Models\Activity;
 
 it('mengarahkan tamu ke halaman login admin', function () {
     $this->get('/admin')->assertRedirect('/admin/login');
@@ -14,22 +14,47 @@ it('menampilkan halaman login admin', function () {
     $this->get('/admin/login')->assertOk();
 });
 
-it('menolak pengguna tanpa role admin', function () {
-    $user = User::factory()->create();
-
-    $this->actingAs($user)->get('/admin')->assertForbidden();
+it('mengizinkan admin masuk panel dengan akses penuh', function () {
+    $this->actingAs(User::factory()->create())->get('/admin')->assertOk();
 });
 
 it('menolak akun admin yang dinonaktifkan', function () {
-    $user = User::factory()->create(['is_active' => false]);
-    $user->assignRole(Role::SuperAdmin->value);
-
-    $this->actingAs($user)->get('/admin')->assertForbidden();
+    $this->actingAs(User::factory()->create(['is_active' => false]))->get('/admin')->assertForbidden();
 });
 
-it('mengizinkan setiap role admin masuk panel', function (Role $role) {
-    $user = User::factory()->create();
-    $user->assignRole($role->value);
+it('hanya mengizinkan satu akun admin', function () {
+    User::factory()->create();
 
-    $this->actingAs($user)->get('/admin')->assertOk();
-})->with(Role::cases());
+    expect(fn () => User::factory()->create())->toThrow(LogicException::class);
+    expect(User::query()->count())->toBe(1);
+});
+
+it('membuat lalu memperbarui satu-satunya admin lewat perintah artisan', function () {
+    $this->artisan('sema:admin', ['--email' => 'admin@kampus.ac.id', '--nama' => 'Admin SEMA'])
+        ->expectsQuestion('Kata sandi baru (min. 10 karakter, huruf & angka)', 'rahasia12345')
+        ->assertSuccessful();
+
+    $this->artisan('sema:admin', ['--email' => 'baru@kampus.ac.id', '--nama' => 'Admin Baru'])
+        ->expectsQuestion('Kata sandi baru (min. 10 karakter, huruf & angka)', 'rahasiabaru99')
+        ->assertSuccessful();
+
+    expect(User::query()->count())->toBe(1)
+        ->and(User::query()->value('email'))->toBe('baru@kampus.ac.id');
+});
+
+it('menolak kata sandi lemah', function () {
+    $this->artisan('sema:admin', ['--email' => 'admin@kampus.ac.id', '--nama' => 'Admin'])
+        ->expectsQuestion('Kata sandi baru (min. 10 karakter, huruf & angka)', 'pendek')
+        ->assertFailed();
+
+    expect(User::query()->count())->toBe(0);
+});
+
+it('menyediakan halaman profil untuk mengganti kata sandi', function () {
+    $this->actingAs(User::factory()->create())->get('/admin/profile')->assertOk();
+});
+
+it('mengabaikan file policy lama yang mungkin tertinggal', function () {
+    expect(Gate::getPolicyFor(Berita::class))->toBeNull()
+        ->and(Gate::getPolicyFor(Activity::class))->toBeInstanceOf(ActivityPolicy::class);
+});

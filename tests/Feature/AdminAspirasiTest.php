@@ -1,7 +1,6 @@
 <?php
 
 use App\Actions\Aspirasi\UbahStatusAspirasi;
-use App\Enums\Role;
 use App\Enums\StatusAspirasi;
 use App\Filament\Resources\Aspirasi\AspirasiResource;
 use App\Filament\Resources\Aspirasi\Pages\ViewAspirasi;
@@ -10,14 +9,12 @@ use App\Models\AspirasiLampiran;
 use App\Models\KategoriAspirasi;
 use App\Models\Komisi;
 use App\Models\User;
-use Database\Seeders\RoleSeeder;
 use Filament\Facades\Filament;
 use Illuminate\Support\Facades\Storage;
 use Livewire\Livewire;
 use Spatie\Activitylog\Models\Activity;
 
 beforeEach(function () {
-    $this->seed(RoleSeeder::class);
     Filament::setCurrentPanel('admin');
 
     $this->komisiA = Komisi::factory()->create(['singkatan' => 'A']);
@@ -27,50 +24,30 @@ beforeEach(function () {
     $this->milikA = Aspirasi::factory()->create(['komisi_id' => $this->komisiA->id, 'kategori_id' => $kat->id, 'judul' => 'Aspirasi untuk Komisi A']);
     $this->milikB = Aspirasi::factory()->create(['komisi_id' => $this->komisiB->id, 'kategori_id' => $kat->id, 'judul' => 'Aspirasi untuk Komisi B']);
 
-    $this->adminA = User::factory()->create(['komisi_id' => $this->komisiA->id]);
-    $this->adminA->assignRole(Role::AdminKomisi->value);
+    $this->admin = User::factory()->create();
 });
 
-it('hanya menampilkan aspirasi komisinya di tabel Admin Komisi', function () {
-    $this->actingAs($this->adminA)->get(AspirasiResource::getUrl('index'))
-        ->assertOk()->assertSee('Aspirasi untuk Komisi A')->assertDontSee('Aspirasi untuk Komisi B');
+it('menampilkan semua aspirasi dari semua komisi untuk admin', function () {
+    $this->actingAs($this->admin)->get(AspirasiResource::getUrl('index'))
+        ->assertOk()->assertSee('Aspirasi untuk Komisi A')->assertSee('Aspirasi untuk Komisi B');
+
+    $this->actingAs($this->admin)->get(AspirasiResource::getUrl('view', ['record' => $this->milikB]))->assertOk();
 });
 
-it('mencegah Admin Komisi membuka aspirasi komisi lain lewat URL langsung', function () {
-    $this->actingAs($this->adminA)->get(AspirasiResource::getUrl('view', ['record' => $this->milikB]))->assertNotFound();
-    $this->actingAs($this->adminA)->get(AspirasiResource::getUrl('view', ['record' => $this->milikA]))->assertOk();
-
-    expect($this->adminA->can('view', $this->milikB))->toBeFalse()
-        ->and($this->adminA->can('update', $this->milikB))->toBeFalse()
-        ->and($this->adminA->can('pindahKomisi', $this->milikA))->toBeFalse();
-});
-
-it('mencegah Admin Komisi membuka lampiran aspirasi komisi lain', function () {
+it('menyajikan lampiran hanya untuk admin yang login', function () {
     Storage::fake('dokumen');
     Storage::disk('dokumen')->put('aspirasi/x.pdf', '%PDF-1.4');
     $lampiran = AspirasiLampiran::create(['aspirasi_id' => $this->milikB->id, 'file_path' => 'aspirasi/x.pdf', 'mime' => 'application/pdf', 'size' => 8]);
 
-    $this->actingAs($this->adminA)->get(route('admin.lampiran', $lampiran))->assertForbidden();
-    $this->get(route('admin.lampiran', $lampiran))->assertForbidden();
-});
-
-it('mengarahkan tamu yang membuka lampiran ke login', function () {
-    auth()->logout();
-    $lampiran = AspirasiLampiran::create(['aspirasi_id' => $this->milikA->id, 'file_path' => 'x', 'mime' => 'application/pdf', 'size' => 1]);
-
     $this->get(route('admin.lampiran', $lampiran))->assertRedirect(route('filament.admin.auth.login'));
-});
+    $this->actingAs($this->admin)->get(route('admin.lampiran', $lampiran))->assertOk();
 
-it('mengizinkan Pimpinan melihat semua aspirasi', function () {
-    $pimpinan = User::factory()->create();
-    $pimpinan->assignRole(Role::Pimpinan->value);
-
-    $this->actingAs($pimpinan)->get(AspirasiResource::getUrl('index'))
-        ->assertSee('Aspirasi untuk Komisi A')->assertSee('Aspirasi untuk Komisi B');
+    $this->admin->update(['is_active' => false]);
+    $this->actingAs($this->admin->fresh())->get(route('admin.lampiran', $lampiran))->assertForbidden();
 });
 
 it('mencatat perubahan status di riwayat publik dan audit log beserta pelakunya', function () {
-    $this->actingAs($this->adminA);
+    $this->actingAs($this->admin);
 
     Livewire::test(ViewAspirasi::class, ['record' => $this->milikA->getRouteKey()])
         ->callAction('ubahStatus', ['status' => StatusAspirasi::Dikaji->value, 'keterangan_publik' => 'Sedang kami pelajari.'])
@@ -82,12 +59,12 @@ it('mencatat perubahan status di riwayat publik dan audit log beserta pelakunya'
 
     $log = Activity::query()->where('log_name', 'aspirasi')->where('subject_id', $a->id)->where('event', 'updated')->latest('id')->first();
     expect($log)->not->toBeNull()
-        ->and($log->causer_id)->toBe($this->adminA->id)
+        ->and($log->causer_id)->toBe($this->admin->id)
         ->and(json_encode($log->attribute_changes))->not->toContain('nama_pengirim')->not->toContain('isi');
 });
 
 it('memisahkan catatan internal dan balasan publik', function () {
-    $this->actingAs($this->adminA);
+    $this->actingAs($this->admin);
 
     Livewire::test(ViewAspirasi::class, ['record' => $this->milikA->getRouteKey()])
         ->callAction('tanggapi', ['tipe' => 'internal', 'isi' => 'Catatan untuk tim'])
@@ -97,8 +74,18 @@ it('memisahkan catatan internal dan balasan publik', function () {
         ->and($this->milikA->tanggapan()->count())->toBe(2);
 });
 
+it('memindahkan aspirasi ke komisi lain', function () {
+    $this->actingAs($this->admin);
+
+    Livewire::test(ViewAspirasi::class, ['record' => $this->milikA->getRouteKey()])
+        ->callAction('pindahKomisi', ['komisi_id' => $this->komisiB->id])
+        ->assertHasNoActionErrors();
+
+    expect($this->milikA->fresh()->komisi_id)->toBe($this->komisiB->id);
+});
+
 it('mewajibkan ringkasan publik saat aspirasi dipublikasikan', function () {
-    $this->actingAs($this->adminA);
+    $this->actingAs($this->admin);
     app(UbahStatusAspirasi::class)->handle($this->milikA, StatusAspirasi::Ditindaklanjuti);
 
     Livewire::test(ViewAspirasi::class, ['record' => $this->milikA->getRouteKey()])
@@ -112,21 +99,11 @@ it('mewajibkan ringkasan publik saat aspirasi dipublikasikan', function () {
     $this->get('/aspirasi/ditindaklanjuti/'.$this->milikA->public_id)->assertOk()->assertSee('Ringkasan netral hasil tindak lanjut.');
 });
 
-it('tidak menyediakan pembuatan atau penghapusan aspirasi oleh admin biasa', function () {
-    $pimpinan = User::factory()->create();
-    $pimpinan->assignRole(Role::Pimpinan->value);
-
-    expect($pimpinan->can('create', Aspirasi::class))->toBeFalse()
-        ->and($pimpinan->can('delete', $this->milikA))->toBeFalse();
-});
-
-it('melindungi audit log dari perubahan bahkan oleh Super Admin', function () {
-    $super = User::factory()->create();
-    $super->assignRole(Role::SuperAdmin->value);
+it('melindungi audit log dari perubahan dan penghapusan', function () {
     $this->milikA->update(['status' => StatusAspirasi::Dikaji]);
     $log = Activity::query()->first();
 
-    expect($super->can('viewAny', Activity::class))->toBeTrue()
-        ->and($super->can('delete', $log))->toBeFalse()
-        ->and($super->can('update', $log))->toBeFalse();
+    expect($this->admin->can('viewAny', Activity::class))->toBeTrue()
+        ->and($this->admin->can('delete', $log))->toBeFalse()
+        ->and($this->admin->can('update', $log))->toBeFalse();
 });

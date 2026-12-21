@@ -18,18 +18,10 @@ return new class extends Migration
             $table->timestamps();
         });
 
-        // Admin Komisi terikat ke satu komisi (dasar AspirasiPolicy, Tahap 6).
-        Schema::table('users', function (Blueprint $table) {
-            $table->foreignId('komisi_id')->nullable()->after('email')->constrained('komisi')->nullOnDelete();
-        });
     }
 
     public function down(): void
     {
-        Schema::table('users', function (Blueprint $table) {
-            $table->dropConstrainedForeignId('komisi_id');
-        });
-
         Schema::dropIfExists('komisi');
     }
 };

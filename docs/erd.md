@@ -30,18 +30,8 @@ erDiagram
         string name
         string email UK
         string password
-        bigint komisi_id FK "nullable, wajib untuk role Admin Komisi"
         boolean is_active
         timestamp last_login_at
-    }
-    roles {
-        bigint id PK
-        string name UK "super_admin, pimpinan, admin_komisi, sekretaris, humas"
-    }
-    model_has_roles {
-        bigint role_id FK
-        string model_type
-        bigint model_id
     }
     periode {
         bigint id PK
@@ -89,16 +79,13 @@ erDiagram
         tinyint urutan
     }
 
-    users }o--o| komisi : "admin komisi"
-    users ||--o{ model_has_roles : ""
-    roles ||--o{ model_has_roles : ""
     fakultas ||--o{ anggota : "asal"
     anggota ||--o{ keanggotaan : "menjabat"
     periode ||--o{ keanggotaan : "pada"
     komisi |o--o{ keanggotaan : "di"
 ```
 
-Tabel spatie lain (`permissions`, `role_has_permissions`, `model_has_permissions`) dan `activity_log` mengikuti skema bawaan paket, tidak digambar.
+`users` hanya berisi satu baris (satu akun admin). `activity_log` mengikuti skema bawaan paket, tidak digambar.
 
 ## 2. Regulasi & sidang
 
@@ -351,7 +338,7 @@ erDiagram
 ## Alasan relasi
 
 - **`anggota` dipisah dari `keanggotaan`.** Satu orang bisa menjabat di beberapa periode dengan jabatan berbeda (anggota Komisi B tahun ini, Ketua Komisi tahun depan). Filter "Struktur per periode" cukup membaca `keanggotaan WHERE periode_id = ?`, dan riwayat jabatan tidak hilang saat periode berganti.
-- **`users.komisi_id`** adalah dasar policy "Admin Komisi hanya melihat aspirasi komisinya": `AspirasiPolicy` dan query Filament membandingkan `aspirasi.komisi_id = user.komisi_id`. Satu kolom saja (bukan pivot) karena satu admin memegang satu komisi.
+- **Satu akun admin**: tabel `users` tidak punya kolom komisi atau role. Semua aspirasi terlihat oleh admin; pembagian kerja antarkomisi dilakukan lewat kolom `aspirasi.komisi_id` (filter - **`users.komisi_id`** adalah dasar policy "Admin Komisi hanya melihat aspirasi komisinya": `AspirasiPolicy` dan query Filament membandingkan `aspirasi.komisi_id = user.komisi_id`. Satu kolom saja (bukan pivot) karena satu admin memegang satu komisi. aksi "Pindah komisi").
 - **`regulasi_versi` terpisah.** Teks hukum berubah lewat amandemen, dan versi lama tetap harus bisa diunduh demi transparansi dan audit. `is_terkini` menandai versi yang ditampilkan secara default.
 - **`regulasi_relasi` (self many-to-many)** menyimpan informasi "Peraturan No. 3/2026 mencabut Peraturan No. 1/2025". Halaman detail bisa menampilkan "Dicabut oleh …" sehingga mahasiswa tidak berpegang pada aturan yang sudah tidak berlaku.
 - **`kategori_aspirasi.komisi_default_id`.** Aspirasi langsung diarahkan ke komisi yang tepat saat dikirim. Pimpinan masih bisa memindahkannya di admin.

@@ -10,7 +10,7 @@
 | 4a Beranda | ✅ |
 | 4b Kotak Aspirasi (stepper 3 langkah, honeypot, rate limit HMAC, lampiran WebP) | ✅ |
 | 5 Lacak tiket, aspirasi publik, arsip regulasi + PDF, sidang (kalender) + notulensi, Tentang, Struktur (bagan), Komisi, Pengawasan, Berita, Rekrutmen multi-step, Galeri, Kontak | ✅ |
-| 6 Filament: 17 resource, policy 5 role, audit log read-only, dasbor | ✅ |
+| 6 Filament: 16 resource, satu akun admin (`sema:admin`), audit log read-only, dasbor | ✅ |
 | 7 SEO (meta, OG, JSON-LD, sitemap), cache, 134 test Pest, `docs/DEPLOY.md` | ✅ |
 
 Sisa pekerjaan non-kode: isi konten asli (logo, foto, PDF), placeholder identitas di `.env` (`SEMA_*`), dan deploy.

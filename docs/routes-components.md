@@ -51,28 +51,19 @@ Kunci limiter selalu berupa HMAC IP (`AnonymityHasher`), tidak pernah IP mentah.
 
 ## 2. Route admin (Filament 4, panel `/admin`)
 
-Login di `/admin/login`. Tidak ada registrasi publik: akun dibuat oleh Super Admin.
+Login di `/admin/login`. Hanya ada **satu akun admin** dengan akses penuh ke semua menu; tidak ada registrasi
+dan tidak ada menu kelola pengguna. Akun dibuat/diubah dengan `php artisan sema:admin`, dan admin bisa mengganti
+nama, email, serta kata sandi sendiri di `/admin/profile`.
 
-| Resource / halaman | URL | Super Admin | Pimpinan | Admin Komisi | Sekretaris | Humas |
-|---|---|:-:|:-:|:-:|:-:|:-:|
-| Dasbor (widget statistik) | `/admin` | ✔ | ✔ | ✔ (komisinya) | ✔ | ✔ |
-| `AspirasiResource` | `/admin/aspirasi` | ✔ | ✔ semua | ✔ **hanya komisinya** | — | — |
-| `KategoriAspirasiResource` | `/admin/kategori-aspirasi` | ✔ | ✔ | — | — | — |
-| `RegulasiResource` (+ relation manager versi) | `/admin/regulasi` | ✔ | lihat | lihat | ✔ | — |
-| `SidangResource` (+ notulensi) | `/admin/sidang` | ✔ | lihat | rapat komisinya | ✔ | — |
-| `LaporanKinerjaResource` | `/admin/laporan-kinerja` | ✔ | ✔ | — | ✔ | — |
-| `PengawasanProkerResource` | `/admin/pengawasan` | ✔ | ✔ | Komisi Pengawasan | — | — |
-| `BeritaResource` | `/admin/berita` | ✔ | lihat | — | — | ✔ |
-| `GaleriResource` | `/admin/galeri` | ✔ | lihat | — | — | ✔ |
-| `AnggotaResource` (+ keanggotaan) | `/admin/anggota` | ✔ | ✔ | — | ✔ | — |
-| `KomisiResource`, `PeriodeResource`, `FakultasResource` | `/admin/...` | ✔ | lihat | — | — | — |
-| `RekrutmenResource` (+ pendaftar) | `/admin/rekrutmen` | ✔ | ✔ | — | ✔ | — |
-| `HalamanResource` | `/admin/halaman` | ✔ | — | — | — | ✔ |
-| `PesanKontakResource` | `/admin/pesan` | ✔ | ✔ | — | — | ✔ |
-| `UserResource` | `/admin/users` | ✔ | — | — | — | — |
-| `ActivityLogResource` (read-only) | `/admin/audit-log` | ✔ | ✔ | — | — | — |
+| Grup menu | Resource |
+|---|---|
+| Aspirasi | `AspirasiResource` (lihat, ubah status, tanggapan internal/publik, publikasi, pindah komisi), `KategoriAspirasiResource`, `PesanKontakResource` |
+| Legislasi | `RegulasiResource` (+ versi PDF, relasi), `SidangResource` (+ notulensi), `PengawasanProkerResource`, `LaporanKinerjaResource` |
+| Konten | `BeritaResource`, `GaleriResource`, `HalamanResource` |
+| Organisasi | `AnggotaResource` (+ jabatan & panggung), `KomisiResource`, `PeriodeResource`, `FakultasResource`, `RekrutmenResource` (+ pendaftar) |
+| Sistem | `AuditLogResource` (hanya baca) |
 
-Setiap resource dijaga oleh Policy (`app/Policies`). Untuk Admin Komisi, `AspirasiResource::getEloquentQuery()` menambahkan `where('komisi_id', auth()->user()->komisi_id)`. Dengan begitu record komisi lain tidak muncul di tabel dan juga tidak bisa dibuka lewat URL langsung (Policy `view` ikut memeriksanya). Tahap 6 akan menambahkan Pest test untuk kedua jalur ini.
+Berkas privat (lampiran aspirasi, CV, PDF draf) disajikan `AdminDokumenController` di bawah middleware `auth`.
 
 ## 3. Livewire component
 
