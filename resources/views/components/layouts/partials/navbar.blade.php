@@ -16,7 +16,7 @@
         x-on:click.outside="menu = null"
         class="sticky top-0 z-40 px-3 pt-3 sm:px-4">
     <div class="relative mx-auto w-[min(1180px,100%)]">
-        <div class="flex h-16 items-center justify-between gap-3 rounded-full border border-line bg-surface/85 py-2 pr-2 pl-3 shadow-card backdrop-blur-md supports-[not(backdrop-filter:blur(0))]:bg-surface sm:pl-4">
+        <div class="flex h-16 items-center justify-between gap-3 rounded-full border border-line bg-surface py-2 pr-2 pl-3 shadow-card supports-[not(backdrop-filter:blur(0))]:bg-surface sm:pl-4">
 
             {{-- Merek --}}
             <a href="{{ url('/') }}" wire:navigate class="flex items-center gap-3 text-ink no-underline" aria-label="{{ config('sema.nama') }}, ke beranda">

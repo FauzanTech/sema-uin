@@ -78,9 +78,10 @@ Audit log (activitylog) untuk perubahan regulasi dan status aspirasi.
 Menggantikan sebagian aturan gaya di atas atas permintaan pemilik proyek:
 - Mode gelap jadi bawaan; mode terang tetap ada lewat tombol.
 - Judul: grotesk tebal `Inter Tight` + huruf serif miring `Fraunces` (helper `App\Support\Gaya::judul`, penanda `*kata*`).
-- Boleh: splash loading sekali per sesi (`x-splash`), marquee footer (berhenti saat hover), piksel dekoratif (`x-piksel`),
-  grain. Efek neon/cahaya DIHAPUS (30 Des 2026): tombol & kartu memakai gaya "cetak" (`.tombol-cetak`, `.kartu-cetak`:
+- Boleh: splash loading sekali per sesi (`x-splash`), marquee footer (berhenti saat hover), piksel dekoratif (`x-piksel`).
+  Efek neon/cahaya DIHAPUS (30 Des 2026): tombol & kartu memakai gaya "cetak" (`.tombol-cetak`, `.kartu-cetak`:
   garis tegas + bayangan offset solid; kartu bergerak pegas & saling memberi ruang lewat `resources/js/animations/kartu.js`), latar memakai garis kisi (`.kisi`). Jangan pakai bayangan berwarna yang diblur atau gradien cahaya.
+- Hero beranda memakai warna latar gelap yang sama dengan halaman lain (`#171A2C`). Jangan pasang lapisan (grain, kabut putih) yang memucatkan warna.
 - Footer ringkas: tanpa watermark raksasa, pita teks berjalan tipis.
 - Fitur "panggung" pengurus sudah DIHAPUS (30 Des 2026, permintaan pemilik). Pengurus tampil sebagai kartu biasa (`<x-kartu-pengurus>`): foto, nama, jabatan.
 - Tetap wajib: semua animasi mati di `prefers-reduced-motion`, kontras AA, fokus keyboard terlihat.

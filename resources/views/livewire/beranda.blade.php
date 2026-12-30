@@ -6,9 +6,9 @@
     {{-- ============================================================
          HERO: judul & ajakan di atas, foto bersama utuh di bawah
          ============================================================ --}}
-    <section class="relative isolate -mt-[5.25rem] overflow-hidden bg-[#232842] pt-32 text-white sm:pt-36">
-        <div aria-hidden="true" class="kisi -z-10 [--kisi:rgb(151_166_227/.2)]"></div>
-        <x-piksel seed="hero" :jumlah="12" warna="#97A6E3" class="-z-10" />
+    <section class="relative isolate -mt-[5.25rem] overflow-hidden bg-[#171A2C] pt-32 text-white sm:pt-36">
+        <div aria-hidden="true" class="kisi -z-10 [--kisi:#363C5E]"></div>
+        <x-piksel seed="hero" :jumlah="12" warna="#A9B7F5" class="-z-10" />
 
         <div class="mx-auto w-[min(1180px,100%-2.5rem)]">
             <p x-data x-reveal class="text-[0.95rem] font-semibold text-[#CED7FF]">Senat Mahasiswa {{ config('sema.fakultas') }}, {{ config('sema.kampus') }}</p>

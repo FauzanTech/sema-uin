@@ -47,7 +47,7 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @livewireStyles
 </head>
-<body class="grain min-h-dvh flex flex-col">
+<body class="min-h-dvh flex flex-col">
     <x-splash />
 
     <a href="#konten"
