@@ -13,6 +13,10 @@ enum JenisRegulasi: string implements HasLabel
     case Keputusan = 'keputusan';
     case Ketetapan = 'ketetapan';
     case Rekomendasi = 'rekomendasi';
+    case UndangUndang = 'undang_undang';
+    case SuratEdaran = 'surat_edaran';
+    case BeritaAcara = 'berita_acara';
+    case Pedoman = 'pedoman';
 
     public function label(): string
     {
@@ -21,6 +25,10 @@ enum JenisRegulasi: string implements HasLabel
             self::Keputusan => 'Keputusan',
             self::Ketetapan => 'Ketetapan',
             self::Rekomendasi => 'Rekomendasi',
+            self::UndangUndang => 'Undang-Undang',
+            self::SuratEdaran => 'Surat Edaran',
+            self::BeritaAcara => 'Berita Acara',
+            self::Pedoman => 'Pedoman & Format',
         };
     }
 
@@ -32,6 +40,10 @@ enum JenisRegulasi: string implements HasLabel
             self::Keputusan => 'KEP',
             self::Ketetapan => 'TAP',
             self::Rekomendasi => 'REK',
+            self::UndangUndang => 'UU',
+            self::SuratEdaran => 'SE',
+            self::BeritaAcara => 'BA',
+            self::Pedoman => 'PDM',
         };
     }
 }

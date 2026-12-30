@@ -2,10 +2,10 @@
     <x-page-header
         :bab="$regulasi->jenis->label()"
         :judul="$regulasi->judul"
-        :breadcrumb="[['label' => 'Regulasi', 'url' => url('/regulasi')], ['label' => \Illuminate\Support\Str::limit($regulasi->judul, 42)]]">
+        :breadcrumb="[['label' => 'Law & Track', 'url' => url('/regulasi')], ['label' => \Illuminate\Support\Str::limit($regulasi->judul, 42)]]">
         <div class="mt-6 flex flex-wrap items-center gap-3">
             <x-status-badge :status="$regulasi->status" />
-            <span class="rounded-full bg-surface-2 px-3 py-1 font-mono text-sm">{{ $regulasi->nomor ?? 'Belum bernomor' }}</span>
+            @if ($regulasi->nomor)<span class="rounded-full bg-surface-2 px-3 py-1 font-mono text-sm">{{ $regulasi->nomor }}</span>@endif
         </div>
         @if ($regulasi->status === \App\Enums\StatusRegulasi::Dicabut || $regulasi->status === \App\Enums\StatusRegulasi::Diubah)
             <div role="note" class="mt-6 flex max-w-2xl gap-3 rounded-2xl border border-bad/30 bg-bad-soft p-4 text-[0.95rem]">
@@ -64,6 +64,7 @@
                     @foreach (array_filter([
                         'Jenis' => $regulasi->jenis->label(),
                         'Nomor' => $regulasi->nomor,
+                        'Penerbit' => $regulasi->penerbit,
                         'Tahun' => $regulasi->tahun,
                         'Ditetapkan' => $regulasi->tanggal_ditetapkan?->translatedFormat('d F Y'),
                         'Pengusul' => $regulasi->komisi?->nama,

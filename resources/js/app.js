@@ -9,10 +9,12 @@ import { Livewire, Alpine } from '../../vendor/livewire/livewire/dist/livewire.e
 import theme from './theme';
 import { registerReveal, registerRevealMorphFix } from './animations/reveal';
 import { registerCounter } from './animations/counter';
+import { registerKartu } from './animations/kartu';
 
 Alpine.store('theme', theme);
 registerReveal(Alpine);
 registerCounter(Alpine);
+registerKartu();
 registerRevealMorphFix(Livewire);
 
 Livewire.start();

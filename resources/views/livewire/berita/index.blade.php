@@ -1,13 +1,13 @@
 <div>
     <x-page-header
-        bab="Kabar SEMA"
-        judul="Berita & siaran pers"
-        deskripsi="Hasil sidang, pengumuman resmi, siaran pers, dan tulisan opini dari Senat Mahasiswa."
+        bab="Berita"
+        judul="Kabar *terbaru* dari kampus"
+        deskripsi="Kegiatan SEMA-FSH, himpunan mahasiswa, pengabdian, sidang, dan kerja sama di lingkungan fakultas."
         :breadcrumb="[['label' => 'Berita']]" />
 
     <section class="py-[clamp(2.5rem,6vw,4rem)]">
         <div class="mx-auto w-[min(1120px,100%-2.5rem)]">
-            <div class="mb-8 grid gap-4 lg:grid-cols-[1fr_auto] lg:items-center">
+            <div class="mb-8 grid gap-4">
                 <label class="relative block">
                     <span class="sr-only">Cari berita</span>
                     <x-ikon name="cari" class="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-ink-muted" />
@@ -16,7 +16,7 @@
                 </label>
                 <div class="flex flex-wrap gap-2">
                     <x-tab-link :aktif="$kategori === ''" wire:click="$set('kategori', '')">Semua</x-tab-link>
-                    @foreach (\App\Enums\KategoriBerita::cases() as $k)
+                    @foreach ($opsiKategori as $k)
                         <x-tab-link :aktif="$kategori === $k->value" wire:click="setKategori('{{ $k->value }}')">{{ $k->label() }}</x-tab-link>
                     @endforeach
                 </div>

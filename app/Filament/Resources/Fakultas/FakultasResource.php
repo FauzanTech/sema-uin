@@ -18,9 +18,9 @@ class FakultasResource extends Resource
 {
     protected static ?string $model = Fakultas::class;
 
-    protected static ?string $modelLabel = 'fakultas';
+    protected static ?string $modelLabel = 'program studi';
 
-    protected static ?string $pluralModelLabel = 'Fakultas';
+    protected static ?string $pluralModelLabel = 'Program Studi';
 
     protected static ?string $recordTitleAttribute = 'nama';
 

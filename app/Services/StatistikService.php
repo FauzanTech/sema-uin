@@ -6,6 +6,8 @@ use App\Enums\StatusAspirasi;
 use App\Enums\StatusRegulasi;
 use App\Enums\StatusSidang;
 use App\Models\Aspirasi;
+use App\Models\Berita;
+use App\Models\Opini;
 use App\Models\Periode;
 use App\Models\Regulasi;
 use App\Models\Sidang;
@@ -21,12 +23,12 @@ class StatistikService
     public const TTL = 600;
 
     /**
-     * @return array{aspirasi_masuk:int, aspirasi_ditindaklanjuti:int, regulasi_terbit:int, sidang_digelar:int}
+     * @return array{aspirasi_masuk:int, aspirasi_ditindaklanjuti:int, regulasi_terbit:int, sidang_digelar:int, opini_terbit:int, berita_terbit:int}
      */
     public function beranda(?Periode $periode): array
     {
         if (! $periode) {
-            return ['aspirasi_masuk' => 0, 'aspirasi_ditindaklanjuti' => 0, 'regulasi_terbit' => 0, 'sidang_digelar' => 0];
+            return ['aspirasi_masuk' => 0, 'aspirasi_ditindaklanjuti' => 0, 'regulasi_terbit' => 0, 'sidang_digelar' => 0, 'opini_terbit' => 0, 'berita_terbit' => 0];
         }
 
         return Cache::remember($this->kunci($periode), self::TTL, function () use ($periode) {
@@ -45,13 +47,16 @@ class StatistikService
                 'regulasi_terbit' => Regulasi::query()
                     ->publik()
                     ->whereIn('status', StatusRegulasi::ditetapkan())
-                    ->whereBetween('tanggal_ditetapkan', $rentang)
                     ->count(),
 
                 'sidang_digelar' => Sidang::query()
                     ->where('periode_id', $periode->id)
                     ->where('status', StatusSidang::Selesai)
                     ->count(),
+
+                // Arsip dokumen, opini, dan berita bersifat kumulatif, bukan per periode.
+                'opini_terbit' => Opini::query()->terbit()->count(),
+                'berita_terbit' => Berita::query()->terbit()->count(),
             ];
         });
     }

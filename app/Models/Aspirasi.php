@@ -30,13 +30,15 @@ class Aspirasi extends Model
 
     protected $fillable = [
         'kode_tiket', 'public_id', 'kategori_id', 'fakultas_id', 'komisi_id', 'judul', 'isi',
-        'is_anonim', 'nama_pengirim', 'email_pengirim', 'nim_pengirim', 'status',
+        'is_anonim', 'nama_pengirim', 'email_pengirim', 'nim_pengirim',
+        'no_hp_pengirim', 'angkatan_pengirim', 'status',
         'is_publik', 'ringkasan_publik', 'status_changed_at',
     ];
 
     /** Jangan pernah ikut ter-serialisasi ke JSON/Livewire secara tidak sengaja. */
     protected $hidden = [
         'kode_tiket', 'isi', 'nama_pengirim', 'email_pengirim', 'nim_pengirim',
+        'no_hp_pengirim', 'angkatan_pengirim',
     ];
 
     protected function casts(): array
@@ -56,6 +58,8 @@ class Aspirasi extends Model
                 $aspirasi->nama_pengirim = null;
                 $aspirasi->email_pengirim = null;
                 $aspirasi->nim_pengirim = null;
+                $aspirasi->no_hp_pengirim = null;
+                $aspirasi->angkatan_pengirim = null;
             }
         });
     }

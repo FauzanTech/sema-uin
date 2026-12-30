@@ -29,12 +29,14 @@ class AdminPanelProvider extends PanelProvider
             ->path('admin')
             ->login()
             ->profile(isSimple: false) // ganti nama, email, dan kata sandi admin
-            ->brandName('SEMA UIN · Admin')
+            ->brandName('SEMA-FSH · Admin')
+            ->brandLogo(asset('images/logo-sema.webp'))
+            ->brandLogoHeight('2.75rem')
             ->colors([
-                // Hijau Senat & Emas Palu (Tahap 1). Filament membangkitkan skala 50–950 dari hex.
-                'primary' => Color::hex('#0F5132'),
-                'warning' => Color::hex('#C9A227'),
-                'gray' => Color::Stone,
+                // Indigo Senat & Emas Bintang (Tahap 8). Filament membangkitkan skala 50–950 dari hex.
+                'primary' => Color::hex('#454F96'),
+                'warning' => Color::hex('#D9A21B'),
+                'gray' => Color::Slate,
             ])
             ->font('Plus Jakarta Sans')
             ->maxContentWidth('full')

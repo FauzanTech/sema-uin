@@ -1,9 +1,9 @@
 <div>
     <x-page-header
-        :bab="$namaKomisi"
+        :bab="$bidang ? $namaKomisi : 'Komisi'"
         :judul="$bidang ?? $namaKomisi"
         :deskripsi="$komisi->deskripsi"
-        :breadcrumb="[['label' => 'Struktur', 'url' => url('/struktur')], ['label' => $komisi->nama]]">
+        :breadcrumb="[['label' => 'Pengurus', 'url' => url('/struktur')], ['label' => $komisi->nama]]">
         <x-slot:aksi>
             <x-button variant="accent" :href="url('/aspirasi')"><x-ikon name="megafon" /> Kirim aspirasi</x-button>
         </x-slot:aksi>
@@ -36,10 +36,10 @@
                         <ul class="grid gap-4 sm:grid-cols-2">
                             @foreach ($anggota as $m)
                                 <li x-data x-reveal="{{ ($loop->index % 2) * 60 }}" @class(['flex items-center gap-4 rounded-2xl border p-4', 'border-primary bg-primary-soft' => $m->jabatan === \App\Enums\JabatanAnggota::KetuaKomisi, 'border-line bg-surface' => $m->jabatan !== \App\Enums\JabatanAnggota::KetuaKomisi])>
-                                    <x-avatar :anggota="$m->anggota" class="size-14 shrink-0 text-lg" />
+                                    <x-avatar :anggota="$m->anggota" class="size-14 shrink-0 object-top text-lg" />
                                     <div class="min-w-0">
                                         <p class="truncate font-semibold">{{ $m->anggota->nama }}</p>
-                                        <p class="text-sm text-ink-muted">{{ $m->jabatan->label() }} · {{ $m->anggota->fakultas?->singkatan }}{{ $m->anggota->angkatan ? " '".substr($m->anggota->angkatan, -2) : '' }}</p>
+                                        <p class="text-sm text-ink-muted">{{ collect([$m->jabatan->label(), $m->anggota->fakultas?->singkatan, $m->anggota->angkatan])->filter()->join(' · ') }}</p>
                                     </div>
                                 </li>
                             @endforeach
@@ -53,7 +53,7 @@
                             <h2 class="font-sans text-xl font-bold tracking-normal">Aspirasi yang dikawal</h2>
                             <a href="{{ url('/aspirasi/ditindaklanjuti') }}" wire:navigate class="text-sm font-semibold text-primary">Semua →</a>
                         </div>
-                        <div class="grid gap-5 md:grid-cols-3">
+                        <div class="grid gap-5 sm:grid-cols-2">
                             @foreach ($aspirasi as $a)<x-aspirasi-card :aspirasi="$a" />@endforeach
                         </div>
                     </div>
@@ -87,7 +87,7 @@
                     <h2 class="font-sans text-base font-bold tracking-normal">Komisi lain</h2>
                     <ul class="mt-3 grid gap-2">
                         @foreach ($komisiLain as $k)
-                            <li><a href="{{ url('/komisi/'.$k->slug) }}" wire:navigate class="flex items-center justify-between rounded-xl px-3 py-2 text-ink no-underline hover:bg-surface-2"><span><strong class="font-display text-lg text-primary">{{ $k->singkatan }}</strong> · {{ $k->namaDanBidang()[1] }}</span><x-ikon name="chevron-kanan" class="size-4" /></a></li>
+                            <li><a href="{{ url('/komisi/'.$k->slug) }}" wire:navigate class="flex items-center justify-between rounded-xl px-3 py-2 text-ink no-underline hover:bg-surface-2"><span>{{ $k->judulSingkat() }}</span><x-ikon name="chevron-kanan" class="size-4" /></a></li>
                         @endforeach
                     </ul>
                 </nav>

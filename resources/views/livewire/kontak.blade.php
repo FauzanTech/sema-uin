@@ -5,17 +5,17 @@
 
     <section class="py-[clamp(2.5rem,6vw,4rem)]">
         <div class="mx-auto grid w-[min(1120px,100%-2.5rem)] gap-8 lg:grid-cols-[20rem_minmax(0,1fr)] lg:items-start">
-            <aside class="grid gap-4">
-                @foreach ([['lokasi', 'Sekretariat', $kontak['alamat'], null], ['jam', 'Jam layanan', $kontak['jam_layanan'], null], ['surat', 'Email', $kontak['email'], 'mailto:'.$kontak['email']], ['pesan', 'WhatsApp', '+'.$kontak['whatsapp'], 'https://wa.me/'.$kontak['whatsapp']]] as [$ikon, $label, $nilai, $tautan])
+            <aside class="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-4">
+                @foreach (array_filter([['lokasi', 'Sekretariat', $kontak['alamat'], $kontak['maps_url']], ['jam', 'Jam layanan', $kontak['jam_layanan'], null], ['surat', 'Email', $kontak['email'], 'mailto:'.$kontak['email']], ['whatsapp', 'WhatsApp', '+'.$kontak['whatsapp'], 'https://wa.me/'.$kontak['whatsapp']], ['whatsapp', 'Saluran WhatsApp', $kontak['saluran_whatsapp'] ? 'Ikuti kabar SEMA-FSH' : null, $kontak['saluran_whatsapp']]], fn ($x) => filled($x[2])) as [$ikon, $label, $nilai, $tautan])
                     <div x-data x-reveal="{{ $loop->index * 60 }}" class="flex gap-4 rounded-card border border-line bg-surface p-5">
                         <span class="grid size-11 shrink-0 place-items-center rounded-2xl bg-primary-soft text-primary"><x-ikon :name="$ikon" /></span>
                         <div class="min-w-0">
                             <p class="text-sm text-ink-muted">{{ $label }}</p>
-                            @if ($tautan)<a href="{{ $tautan }}" @if (str_starts_with($tautan, 'http')) target="_blank" rel="noopener" @endif class="font-semibold break-words text-ink hover:text-primary">{{ $nilai }}</a>@else<p class="font-semibold">{{ $nilai }}</p>@endif
+                            @if ($tautan)<a href="{{ $tautan }}" @if (str_starts_with($tautan, 'http')) target="_blank" rel="noopener" @endif class="font-semibold [overflow-wrap:anywhere] text-ink hover:text-primary">{{ $nilai }}</a>@else<p class="font-semibold">{{ $nilai }}</p>@endif
                         </div>
                     </div>
                 @endforeach
-                <a href="{{ url('/aspirasi') }}" wire:navigate class="group rounded-card bg-primary p-5 text-on-primary no-underline">
+                <a href="{{ url('/aspirasi') }}" wire:navigate class="group rounded-card bg-panel p-5 text-white no-underline">
                     <x-ikon name="megafon" class="size-6 text-accent" />
                     <p class="mt-3 font-semibold">Mau menyampaikan keluhan?</p>
                     <p class="mt-1 text-sm opacity-90">Gunakan Kotak Aspirasi: anonim dan bisa dilacak.</p>

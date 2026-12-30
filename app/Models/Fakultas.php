@@ -8,6 +8,10 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
+/**
+ * Unit asal mahasiswa. SEMA-FSH bekerja di tingkat fakultas, jadi isinya
+ * program studi (HTN, HKI, ...); di antarmuka selalu berlabel "Program studi".
+ */
 class Fakultas extends Model
 {
     /** @use HasFactory<FakultasFactory> */

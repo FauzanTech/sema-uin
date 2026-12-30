@@ -12,7 +12,12 @@ Kolom "Handler": `LW` = Livewire full-page component, `Ctrl` = controller biasa 
 | GET | `/` | `beranda` | LW `Beranda` | Statistik di-cache 10 menit. |
 | GET | `/tentang` | `tentang` | LW `Halaman\Tampil` | Dari tabel `halaman` (slug `tentang`). |
 | GET | `/struktur` | `struktur` | LW `Struktur\Index` | `?periode=2026-2027` via `#[Url]`. |
-| GET | `/pengurus/{anggota:slug}` | `pengurus.tampil` | LW `Pengurus\Tampil` | Panggung pengurus: perkenalan, isu, fun fact, jejak jabatan, rekan satu tim. 404 bila tidak pernah menjabat. |
+| GET | `/program` | `program` | LW `Program` | Pintu ke Aspirasi & Opini. |
+| GET | `/opini` | `opini.index` | LW `Opini\Index` | `?q=&kategori=`. Hanya yang terbit. |
+| GET | `/opini/kirim` | `opini.kirim` | LW `Opini\Kirim` | Honeypot, 3 kiriman/jam. Masuk sebagai `menunggu`. |
+| GET | `/opini/{opini:slug}` | `opini.tampil` | LW `Opini\Tampil` | 404 bila belum terbit. |
+| GET | `/admin/berkas/naskah-opini/{opini}` | `admin.naskah` | Ctrl `AdminDokumenController@naskah` | Unduh naskah opini, khusus admin. |
+| GET | URL WordPress lama, `/{slug}` | — | Ctrl `TautanLamaController` | Redirect 301. `/{slug}` harus route terakhir. |
 | GET | `/komisi/{komisi:slug}` | `komisi.tampil` | LW `Komisi\Tampil` | Anggota, tugas, dan jumlah aspirasi yang ditangani. |
 | GET | `/aspirasi` | `aspirasi.kirim` | LW `Aspirasi\Kirim` | Form. Throttle `aspirasi`. |
 | GET | `/aspirasi/lacak` | `aspirasi.lacak` | LW `Aspirasi\Lacak` | Kode tiket **tidak** masuk URL. Throttle `lacak`. |
@@ -105,6 +110,7 @@ Satu component per fitur, di `app/Livewire`. Form memakai Form Object di `app/Li
 | `section` | Pembungkus bagian halaman dengan motif "Bab" (label bab, judul, deskripsi). |
 | `page-header` | Judul halaman + breadcrumb. |
 | `breadcrumb` | Dengan JSON-LD `BreadcrumbList` untuk SEO. |
+| `kartu-pengurus`, `kartu-komisi`, `kartu-program`, `opini-card`, `berita-card`, `bagikan` | Kartu konten dan tombol bagikan. |
 | `badge` | Badge dasar (varian warna). |
 | `status-badge` | Menerima enum (`StatusRegulasi`, `StatusAspirasi`, `StatusSidang`), lalu memilih label dan warna otomatis dari method `label()`/`color()` milik enum. |
 | `timeline` | Timeline status aspirasi beranimasi (kode dari Tahap 1). |

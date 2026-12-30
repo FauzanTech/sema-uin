@@ -3,6 +3,7 @@
 namespace App\Actions\Rekrutmen;
 
 use App\Enums\StatusPendaftar;
+use App\Models\Fakultas;
 use App\Models\Pendaftar;
 use App\Models\Rekrutmen;
 use Illuminate\Http\UploadedFile;
@@ -35,7 +36,8 @@ class DaftarRekrutmen
             'email' => Str::lower(trim($data['email'])),
             'no_hp' => preg_replace('/[^0-9+]/', '', $data['no_hp']),
             'fakultas_id' => $data['fakultas_id'],
-            'prodi' => Str::squish(strip_tags($data['prodi'])),
+            'prodi' => Str::squish(strip_tags((string) ($data['prodi'] ?? '')))
+                ?: Fakultas::query()->whereKey($data['fakultas_id'])->value('nama'),
             'angkatan' => (int) $data['angkatan'],
             'pilihan_komisi_1_id' => $data['pilihan_komisi_1_id'],
             'pilihan_komisi_2_id' => $data['pilihan_komisi_2_id'] ?: null,

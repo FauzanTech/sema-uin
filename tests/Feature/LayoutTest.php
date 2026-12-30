@@ -8,7 +8,8 @@ it('menampilkan beranda dengan layout utama', function () {
         ->assertSee('id="konten"', false)
         ->assertSee('aria-label="Menu utama"', false)
         ->assertSee('id="menu-mobile"', false)
-        ->assertSee('Senat Mahasiswa UIN');
+        ->assertSee(config('sema.nama'))
+        ->assertSee('https://wa.me/'.config('sema.kontak.whatsapp'), false);
 });
 
 it('memasang skrip dark mode sebelum stylesheet agar tidak berkedip', function () {

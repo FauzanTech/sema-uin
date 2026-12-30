@@ -16,6 +16,9 @@ enum KategoriBerita: string implements HasColor, HasLabel
     case Pengumuman = 'pengumuman';
     case SiaranPers = 'siaran_pers';
     case Opini = 'opini';
+    case Pengabdian = 'pengabdian';
+    case Himpunan = 'himpunan';
+    case Kemitraan = 'kemitraan';
 
     public function label(): string
     {
@@ -25,6 +28,9 @@ enum KategoriBerita: string implements HasColor, HasLabel
             self::Pengumuman => 'Pengumuman',
             self::SiaranPers => 'Siaran Pers',
             self::Opini => 'Opini',
+            self::Pengabdian => 'KKN & Pengabdian',
+            self::Himpunan => 'Himpunan & Ormawa',
+            self::Kemitraan => 'Kerja Sama',
         };
     }
 
@@ -36,6 +42,9 @@ enum KategoriBerita: string implements HasColor, HasLabel
             self::Pengumuman => 'gold',
             self::SiaranPers => 'warn',
             self::Opini => 'mute',
+            self::Pengabdian => 'info',
+            self::Himpunan => 'gold',
+            self::Kemitraan => 'mute',
         };
     }
 }

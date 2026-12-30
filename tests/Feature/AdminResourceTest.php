@@ -3,10 +3,10 @@
 use App\Filament\Resources;
 use App\Models\Aspirasi;
 use App\Models\User;
-use Database\Seeders\DatabaseSeeder;
+use Database\Seeders\DemoSeeder;
 
 beforeEach(function () {
-    $this->seed(DatabaseSeeder::class);
+    $this->seed(DemoSeeder::class);
     $this->admin = User::query()->where('email', env('ADMIN_EMAIL', 'admin@sema.test'))->firstOrFail();
 });
 
@@ -19,6 +19,7 @@ dataset('daftar_resource', [
     'pengawasan' => [Resources\PengawasanProker\PengawasanProkerResource::class, false],
     'laporan' => [Resources\LaporanKinerja\LaporanKinerjaResource::class, false],
     'berita' => [Resources\Berita\BeritaResource::class, true],
+    'opini' => [Resources\Opini\OpiniResource::class, true],
     'galeri' => [Resources\Galeri\GaleriResource::class, true],
     'halaman' => [Resources\Halaman\HalamanResource::class, true],
     'anggota' => [Resources\Anggota\AnggotaResource::class, true],

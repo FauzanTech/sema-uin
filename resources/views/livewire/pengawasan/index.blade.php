@@ -49,7 +49,7 @@
                         @endforeach
                     </div>
                 </div>
-                <div x-data x-reveal="80" class="flex flex-col justify-between rounded-card bg-primary p-6 text-on-primary sm:p-8 lg:col-span-5">
+                <div x-data x-reveal="80" class="flex flex-col justify-between rounded-card bg-panel p-6 text-white sm:p-8 lg:col-span-5">
                     <p class="text-sm font-semibold text-accent">Rata-rata progres</p>
                     <p class="mt-2 font-display text-7xl font-semibold leading-none tabular-nums"><span x-data="counter({{ $rataProgres }})" x-intersect.once="start()" x-text="display">{{ $rataProgres }}</span><span class="text-4xl">%</span></p>
                     <div class="mt-6 grid gap-2.5">

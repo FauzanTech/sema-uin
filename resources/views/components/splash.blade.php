@@ -17,7 +17,7 @@
             @endforeach
         </p>
         <div class="mx-auto mt-6 h-0.5 w-48 overflow-hidden rounded-full bg-white/10">
-            <div class="splash-garis h-full w-full bg-[#F5C542]"></div>
+            <div class="splash-garis h-full w-full bg-[#F6C94A]"></div>
         </div>
         <p class="splash-sub mt-4 text-xs font-semibold tracking-[0.3em] text-white/60">{{ \Illuminate\Support\Str::upper(config('sema.nama_pendek')) }} · {{ cache()->remember('splash.periode', 3600, fn () => \App\Models\Periode::query()->where('is_aktif', true)->value('nama')) ?? now()->year }}</p>
     </div>

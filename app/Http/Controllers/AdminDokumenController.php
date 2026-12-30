@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\AspirasiLampiran;
+use App\Models\Opini;
 use App\Models\Pendaftar;
 use App\Models\RegulasiVersi;
 use Illuminate\Support\Facades\Storage;
@@ -35,6 +36,20 @@ class AdminDokumenController extends Controller
         $this->pastikanAdmin();
 
         return $this->sajikan($versi->file_path, 'regulasi-v'.$versi->nomor_versi.'.pdf', 'application/pdf');
+    }
+
+    /** Naskah Word tidak bisa dipratinjau browser, jadi selalu diunduh. */
+    public function naskah(int $opini): StreamedResponse
+    {
+        $this->pastikanAdmin();
+        $opini = Opini::withTrashed()->findOrFail($opini);
+        abort_unless($opini->naskah_path && Storage::disk('dokumen')->exists($opini->naskah_path), 404);
+
+        return Storage::disk('dokumen')->download(
+            $opini->naskah_path,
+            'naskah-'.$opini->slug.'.'.pathinfo($opini->naskah_path, PATHINFO_EXTENSION),
+            ['X-Content-Type-Options' => 'nosniff', 'Cache-Control' => 'private, no-store'],
+        );
     }
 
     private function pastikanAdmin(): void

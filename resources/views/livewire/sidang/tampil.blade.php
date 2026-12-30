@@ -64,7 +64,7 @@
                 @elseif ($sidang->status === \App\Enums\StatusSidang::Selesai)
                     <x-empty-state judul="Notulensi sedang disusun">Notulensi akan dipublikasikan setelah disahkan pimpinan sidang.</x-empty-state>
                 @else
-                    <div class="flex gap-4 rounded-card bg-primary p-6 text-on-primary sm:p-8">
+                    <div class="flex gap-4 rounded-card bg-panel p-6 text-white sm:p-8">
                         <x-ikon name="grup" class="size-8 text-accent" />
                         <div>
                             <h2 class="font-sans text-lg font-bold tracking-normal text-on-primary">Sidang ini terbuka untuk mahasiswa</h2>

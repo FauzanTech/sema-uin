@@ -1,6 +1,6 @@
 {{--
     Kepala halaman: breadcrumb (+ JSON-LD), label pil, judul besar tipografi
-    campur, deskripsi, cahaya & piksel dekoratif (statis).
+    campur, deskripsi, kisi & piksel dekoratif (statis).
 --}}
 @props([
     'judul',
@@ -15,7 +15,7 @@
 @endphp
 
 <header {{ $attributes->class('relative overflow-hidden border-b border-line') }}>
-    <div aria-hidden="true" class="pointer-events-none absolute -top-40 -right-40 size-[36rem] rounded-full bg-[radial-gradient(circle,color-mix(in_oklab,var(--primary)_22%,transparent),transparent_65%)]"></div>
+    <div aria-hidden="true" class="kisi"></div>
     <x-piksel :seed="$judul" :jumlah="12" />
 
     <div class="relative mx-auto w-[min(1180px,100%-2.5rem)] pt-10 pb-14 sm:pt-14 sm:pb-20">
@@ -26,7 +26,7 @@
         <div class="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
             <div class="max-w-[72ch]">
                 @if ($bab)
-                    <p x-data x-reveal class="inline-flex items-center gap-2 rounded-full border border-line bg-surface/60 px-3 py-1 text-xs font-bold tracking-[0.18em] text-accent-ink uppercase backdrop-blur">
+                    <p x-data x-reveal class="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1 text-xs font-bold tracking-[0.18em] text-accent-ink uppercase">
                         <span class="size-1.5 rounded-full bg-accent"></span>{{ $bab }}
                     </p>
                 @endif

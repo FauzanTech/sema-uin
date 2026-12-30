@@ -24,3 +24,6 @@ yarn-error.log
 /.nova
 /.vscode
 /.zed
+
+# Referensi internal (tangkapan layar situs lama), tidak ikut repo
+/referensi web sema uin

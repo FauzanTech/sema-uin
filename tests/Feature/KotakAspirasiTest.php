@@ -133,3 +133,13 @@ it('menolak lampiran selain gambar atau PDF', function () {
     isiForm($this, ['form.lampiran' => [UploadedFile::fake()->create('virus.exe', 10)]])
         ->call('kirim')->assertHasErrors('form.lampiran.0');
 });
+
+it('menyimpan nomor HP & angkatan hanya bila pengirim tidak anonim', function () {
+    $kontak = ['form.nama_pengirim' => 'Budi', 'form.nim_pengirim' => '10200120001', 'form.no_hp_pengirim' => '081234567890', 'form.angkatan_pengirim' => now()->year - 1];
+
+    isiForm($this, ['form.is_anonim' => false] + $kontak)->call('kirim')->assertHasNoErrors();
+    expect(Aspirasi::query()->sole())->no_hp_pengirim->toBe('081234567890')->angkatan_pengirim->toBe(now()->year - 1);
+
+    $anonim = Aspirasi::factory()->create(['is_anonim' => true, 'no_hp_pengirim' => '0812', 'angkatan_pengirim' => 2024])->fresh();
+    expect($anonim)->no_hp_pengirim->toBeNull()->angkatan_pengirim->toBeNull();
+});

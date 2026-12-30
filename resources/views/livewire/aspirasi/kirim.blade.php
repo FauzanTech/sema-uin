@@ -120,7 +120,7 @@
                                 @enderror
                             </fieldset>
 
-                            <x-form.field name="form.fakultas_id" label="Fakultas asal" hint="Membantu komisi memetakan masalah per fakultas. Boleh dikosongkan.">
+                            <x-form.field name="form.fakultas_id" label="Program studi" hint="Membantu komisi memetakan masalah per program studi. Boleh dikosongkan.">
                                 <x-form.select name="form.fakultas_id" wire:model="form.fakultas_id" :options="$this->fakultas" placeholder="Tidak disebutkan" />
                             </x-form.field>
                         </div>
@@ -188,7 +188,7 @@
                                 </span>
                                 <span>
                                     <span class="flex items-center gap-2 font-semibold"><x-ikon name="gembok" class="size-4 text-primary" /> Kirim secara anonim</span>
-                                    <span class="mt-1 block text-sm text-ink-muted">Nama, email, dan NIM tidak diminta dan tidak disimpan. Kami juga tidak mencatat alamat IP-mu.</span>
+                                    <span class="mt-1 block text-sm text-ink-muted">Nama, NIM, dan kontak tidak diminta dan tidak disimpan. Kami juga tidak mencatat alamat IP-mu.</span>
                                 </span>
                             </label>
 
@@ -202,6 +202,12 @@
                                     </x-form.field>
                                     <x-form.field name="form.email_pengirim" label="Email" hint="Untuk dihubungi bila perlu klarifikasi.">
                                         <x-form.input name="form.email_pengirim" type="email" wire:model.blur="form.email_pengirim" autocomplete="email" />
+                                    </x-form.field>
+                                    <x-form.field name="form.no_hp_pengirim" label="Nomor HP / WhatsApp">
+                                        <x-form.input name="form.no_hp_pengirim" type="tel" wire:model.blur="form.no_hp_pengirim" autocomplete="tel" placeholder="08…" />
+                                    </x-form.field>
+                                    <x-form.field name="form.angkatan_pengirim" label="Angkatan">
+                                        <x-form.input name="form.angkatan_pengirim" type="number" wire:model.blur="form.angkatan_pengirim" inputmode="numeric" />
                                     </x-form.field>
                                 </div>
                             @endunless
@@ -247,9 +253,9 @@
 
             {{-- ==================== SAMPING ==================== --}}
             <aside class="grid gap-5 lg:sticky lg:top-24">
-                <div x-data x-reveal class="rounded-card bg-primary p-6 text-on-primary">
+                <div x-data x-reveal class="rounded-card bg-panel p-6 text-white">
                     <x-ikon name="perisai" class="size-7 text-accent" />
-                    <h2 class="mt-4 font-sans text-lg font-bold tracking-normal text-on-primary">Anonim beneran</h2>
+                    <h2 class="mt-4 font-sans text-lg font-bold tracking-normal text-white">Anonim beneran</h2>
                     <ul class="mt-3 grid gap-2.5 text-[0.95rem] opacity-90">
                         <li class="flex gap-2"><x-ikon name="centang" class="mt-1 size-4 text-accent" /> Tidak ada pencatatan IP atau perangkat.</li>
                         <li class="flex gap-2"><x-ikon name="centang" class="mt-1 size-4 text-accent" /> Metadata lokasi foto dihapus otomatis.</li>

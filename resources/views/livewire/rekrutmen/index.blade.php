@@ -19,7 +19,7 @@
                             <span class="text-sm text-ink-muted">{{ $r->pendaftar_count }} pendaftar sejauh ini</span>
                         </div>
                     </div>
-                    <div class="flex flex-col gap-6 bg-primary p-6 text-on-primary sm:p-10">
+                    <div class="flex flex-col gap-6 bg-panel p-6 text-white sm:p-10">
                         <div x-data="{ sisa: {{ max(0, now()->diffInSeconds($r->tutup_at, false)) }}, get h() { return Math.floor(this.sisa / 86400) }, get j() { return Math.floor(this.sisa % 86400 / 3600) }, get m() { return Math.floor(this.sisa % 3600 / 60) } }"
                              x-init="setInterval(() => sisa = Math.max(0, sisa - 60), 60000)">
                             <p class="text-sm font-semibold text-accent">Ditutup dalam</p>

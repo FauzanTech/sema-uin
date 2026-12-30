@@ -39,9 +39,9 @@ class RegulasiResource extends Resource
 
     protected static ?string $slug = 'regulasi';
 
-    protected static ?string $modelLabel = 'regulasi';
+    protected static ?string $modelLabel = 'dokumen';
 
-    protected static ?string $pluralModelLabel = 'Regulasi';
+    protected static ?string $pluralModelLabel = 'Law & Track';
 
     protected static ?string $recordTitleAttribute = 'judul';
 
@@ -58,6 +58,7 @@ class RegulasiResource extends Resource
                 Select::make('jenis')->options(JenisRegulasi::class)->required()->native(false),
                 TextInput::make('nomor')->placeholder('03/PER/SEMA/XII/2026')->maxLength(60)
                     ->helperText('Kosongkan selama masih draf/pembahasan.'),
+                TextInput::make('penerbit')->maxLength(120)->placeholder('SEMA-FSH, Dekan FSH, Rektor UIN Alauddin…')->columnSpanFull(),
                 TextInput::make('judul')->required()->maxLength(255)->columnSpanFull(),
                 TextInput::make('slug')->maxLength(255)->unique(ignoreRecord: true)->helperText('Kosongkan untuk dibuat otomatis dari judul.')->columnSpanFull(),
                 Textarea::make('ringkasan')->rows(4)->maxLength(2000)->columnSpanFull()

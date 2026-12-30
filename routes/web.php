@@ -3,6 +3,7 @@
 use App\Http\Controllers\AdminDokumenController;
 use App\Http\Controllers\DokumenController;
 use App\Http\Controllers\SitemapController;
+use App\Http\Controllers\TautanLamaController;
 use App\Livewire;
 use Illuminate\Support\Facades\Route;
 
@@ -18,7 +19,6 @@ Route::get('/', Livewire\Beranda::class)->name('beranda');
 Route::get('/tentang', Livewire\Tentang::class)->name('tentang');
 Route::get('/struktur', Livewire\Struktur\Index::class)->name('struktur');
 Route::get('/komisi/{komisi:slug}', Livewire\Komisi\Tampil::class)->name('komisi.tampil');
-Route::get('/pengurus/{anggota:slug}', Livewire\Pengurus\Tampil::class)->name('pengurus.tampil');
 
 // Aspirasi
 Route::get('/aspirasi', Livewire\Aspirasi\Kirim::class)->name('aspirasi.kirim');
@@ -28,7 +28,13 @@ Route::get('/aspirasi/ditindaklanjuti/{publicId}', Livewire\Aspirasi\TampilPubli
     ->where('publicId', '[0-9A-HJKMNP-TV-Za-hjkmnp-tv-z]{26}')
     ->name('aspirasi.publik.tampil');
 
-// Regulasi & dokumen
+// Program (pintu masuk Aspirasi & Opini) dan Rubrik Opini
+Route::get('/program', Livewire\Program::class)->name('program');
+Route::get('/opini', Livewire\Opini\Index::class)->name('opini.index');
+Route::get('/opini/kirim', Livewire\Opini\Kirim::class)->name('opini.kirim');
+Route::get('/opini/{opini:slug}', Livewire\Opini\Tampil::class)->name('opini.tampil');
+
+// Regulasi & dokumen ("Law & Track")
 Route::get('/regulasi', Livewire\Regulasi\Arsip::class)->name('regulasi.index');
 Route::get('/regulasi/{regulasi:slug}', Livewire\Regulasi\Tampil::class)->name('regulasi.tampil');
 
@@ -60,4 +66,13 @@ Route::middleware('auth')->prefix('admin/berkas')->controller(AdminDokumenContro
     Route::get('/lampiran/{lampiran}', 'lampiran')->name('admin.lampiran');
     Route::get('/cv/{pendaftar}', 'cv')->name('admin.cv');
     Route::get('/regulasi-versi/{versi}', 'versi')->name('admin.versi');
+    Route::get('/naskah-opini/{opini}', 'naskah')->whereNumber('opini')->name('admin.naskah');
 });
+
+// Tautan situs WordPress lama. /{slug} (berita) harus tetap paling akhir.
+foreach (TautanLamaController::HALAMAN as $lama => $baru) {
+    Route::permanentRedirect($lama, $baru);
+}
+Route::permanentRedirect('/pengurus/{slug}', '/struktur');
+Route::get('/law-track/{slug}', [TautanLamaController::class, 'dokumen']);
+Route::get('/{slug}', [TautanLamaController::class, 'berita'])->where('slug', '[a-z0-9]+(?:-[a-z0-9]+)+');

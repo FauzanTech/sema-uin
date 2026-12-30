@@ -28,7 +28,7 @@ class Regulasi extends Model
     protected $table = 'regulasi';
 
     protected $fillable = [
-        'jenis', 'nomor', 'tahun', 'judul', 'slug', 'ringkasan', 'status',
+        'jenis', 'nomor', 'penerbit', 'tahun', 'judul', 'slug', 'ringkasan', 'status',
         'tanggal_ditetapkan', 'komisi_id', 'sidang_id', 'published_at', 'created_by',
     ];
 

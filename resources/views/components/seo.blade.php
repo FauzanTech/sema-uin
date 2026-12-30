@@ -8,8 +8,8 @@
 
 @php
     $site = config('sema.nama');
-    $fullTitle = $title ? "{$title} — {$site}" : "{$site} — Senat Mahasiswa";
-    $description ??= 'Website resmi Senat Mahasiswa: produk hukum, agenda sidang, pengawasan, dan kotak aspirasi mahasiswa.';
+    $fullTitle = $title ? "{$title} — ".config('sema.nama_pendek') : $site;
+    $description ??= 'Website resmi Senat Mahasiswa Fakultas Syariah dan Hukum UIN Alauddin Makassar: aspirasi, opini, Law & Track, dan berita.';
     $url = url()->current();
 @endphp
 
@@ -26,7 +26,7 @@
 <meta property="og:description" content="{{ $description }}">
 <meta property="og:url" content="{{ $url }}">
 <meta property="og:locale" content="id_ID">
-@php $image ??= file_exists(public_path('og-image.png')) ? asset('og-image.png') : null; @endphp
+@php $image ??= file_exists(public_path('og-image.jpg')) ? asset('og-image.jpg') : null; @endphp
 @if ($image)
     <meta property="og:image" content="{{ $image }}">
     <meta name="twitter:card" content="summary_large_image">
@@ -39,6 +39,8 @@
     '@context' => 'https://schema.org',
     '@type' => 'Organization',
     'name' => $site,
+    'alternateName' => config('sema.nama_pendek'),
+    'logo' => asset('images/logo-sema.webp'),
     'url' => url('/'),
     'email' => config('sema.kontak.email'),
     'sameAs' => array_values(config('sema.sosial')),

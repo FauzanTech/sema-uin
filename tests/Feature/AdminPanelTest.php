@@ -1,6 +1,7 @@
 <?php
 
 use App\Models\Berita;
+use App\Models\Periode;
 use App\Models\User;
 use App\Policies\ActivityPolicy;
 use Illuminate\Support\Facades\Gate;
@@ -57,4 +58,12 @@ it('menyediakan halaman profil untuk mengganti kata sandi', function () {
 it('mengabaikan file policy lama yang mungkin tertinggal', function () {
     expect(Gate::getPolicyFor(Berita::class))->toBeNull()
         ->and(Gate::getPolicyFor(Activity::class))->toBeInstanceOf(ActivityPolicy::class);
+});
+
+it('hanya menyisakan satu periode aktif saat periode baru dibuat langsung aktif', function () {
+    $lama = Periode::factory()->create(['is_aktif' => true]);
+    $baru = Periode::factory()->create(['is_aktif' => true]);
+
+    expect(Periode::query()->where('is_aktif', true)->pluck('id')->all())->toBe([$baru->id])
+        ->and($lama->fresh()->is_aktif)->toBeFalse();
 });

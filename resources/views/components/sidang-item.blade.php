@@ -1,6 +1,6 @@
 @props(['sidang'])
 
-<a href="{{ url('/sidang/'.$sidang->slug) }}" wire:navigate {{ $attributes->class('group flex gap-4 rounded-2xl border border-line bg-surface p-4 no-underline transition-[border-color,box-shadow] hover:border-line-strong hover:shadow-card sm:p-5') }}>
+<a href="{{ url('/sidang/'.$sidang->slug) }}" wire:navigate {{ $attributes->class('group flex gap-4 rounded-2xl border border-line bg-surface p-4 no-underline kartu-cetak relative sm:p-5') }}>
     <div class="w-16 shrink-0 rounded-2xl bg-accent-soft py-2 text-center leading-tight text-accent-ink">
         <span class="block text-[0.7rem] font-bold uppercase">{{ $sidang->mulai_at->translatedFormat('D') }}</span>
         <span class="block font-display text-3xl font-semibold">{{ $sidang->mulai_at->format('d') }}</span>

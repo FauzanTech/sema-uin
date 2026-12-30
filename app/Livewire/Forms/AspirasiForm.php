@@ -31,12 +31,16 @@ class AspirasiForm extends Form
 
     public string $nim_pengirim = '';
 
+    public string $no_hp_pengirim = '';
+
+    public ?int $angkatan_pengirim = null;
+
     public bool $setuju = false;
 
     public const LANGKAH = [
         1 => ['kategori_id', 'fakultas_id'],
         2 => ['judul', 'isi', 'lampiran', 'lampiran.*'],
-        3 => ['is_anonim', 'nama_pengirim', 'email_pengirim', 'nim_pengirim', 'setuju'],
+        3 => ['is_anonim', 'nama_pengirim', 'email_pengirim', 'nim_pengirim', 'no_hp_pengirim', 'angkatan_pengirim', 'setuju'],
     ];
 
     public function aturan(): array
@@ -54,6 +58,8 @@ class AspirasiForm extends Form
             'nama_pengirim' => [...$identitas, 'string', 'max:100'],
             'email_pengirim' => ['nullable', 'email:rfc', 'max:120'],
             'nim_pengirim' => [...$identitas, 'string', 'regex:/^[0-9A-Za-z.\-]{5,30}$/'],
+            'no_hp_pengirim' => ['nullable', 'regex:/^(\+62|62|0)8[0-9]{7,12}$/'],
+            'angkatan_pengirim' => ['nullable', 'integer', 'between:2000,'.now()->year],
             'setuju' => ['accepted'],
         ];
     }
@@ -62,7 +68,7 @@ class AspirasiForm extends Form
     {
         return [
             'kategori_id' => 'kategori',
-            'fakultas_id' => 'fakultas',
+            'fakultas_id' => 'program studi',
             'judul' => 'judul aspirasi',
             'isi' => 'isi aspirasi',
             'lampiran' => 'lampiran',
@@ -70,6 +76,8 @@ class AspirasiForm extends Form
             'nama_pengirim' => 'nama',
             'email_pengirim' => 'email',
             'nim_pengirim' => 'NIM',
+            'no_hp_pengirim' => 'nomor HP',
+            'angkatan_pengirim' => 'tahun angkatan',
             'setuju' => 'pernyataan',
         ];
     }
@@ -86,6 +94,7 @@ class AspirasiForm extends Form
             'nama_pengirim.required' => 'Isi nama, atau aktifkan mode anonim.',
             'nim_pengirim.required' => 'Isi NIM, atau aktifkan mode anonim.',
             'nim_pengirim.regex' => 'Format NIM tidak valid.',
+            'no_hp_pengirim.regex' => 'Gunakan nomor HP Indonesia, mis. 081234567890.',
             'setuju.accepted' => 'Centang pernyataan ini untuk mengirim.',
         ];
     }
@@ -120,6 +129,8 @@ class AspirasiForm extends Form
             'nama_pengirim' => $this->nama_pengirim,
             'email_pengirim' => $this->email_pengirim,
             'nim_pengirim' => $this->nim_pengirim,
+            'no_hp_pengirim' => $this->no_hp_pengirim,
+            'angkatan_pengirim' => $this->angkatan_pengirim,
         ];
     }
 }

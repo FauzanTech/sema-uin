@@ -40,7 +40,7 @@ class Periode extends Model
     {
         // Hanya satu periode aktif.
         static::saved(function (Periode $periode) {
-            if ($periode->is_aktif && $periode->wasChanged('is_aktif')) {
+            if ($periode->is_aktif && ($periode->wasRecentlyCreated || $periode->wasChanged('is_aktif'))) {
                 static::query()->whereKeyNot($periode->id)->where('is_aktif', true)->update(['is_aktif' => false]);
             }
         });

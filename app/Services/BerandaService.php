@@ -4,8 +4,10 @@ namespace App\Services;
 
 use App\Enums\JabatanAnggota;
 use App\Models\Aspirasi;
+use App\Models\Berita;
 use App\Models\Keanggotaan;
 use App\Models\Komisi;
+use App\Models\Opini;
 use App\Models\Periode;
 use App\Models\Regulasi;
 use App\Models\Sidang;
@@ -70,6 +72,18 @@ class BerandaService
             ->latest('published_at')
             ->limit($jumlah)
             ->get();
+    }
+
+    public function beritaTerbaru(int $jumlah = 4): Collection
+    {
+        return Berita::query()->terbit()->latest('published_at')->limit($jumlah)
+            ->get(['id', 'judul', 'slug', 'kategori', 'ringkasan', 'isi', 'cover_path', 'cover_alt', 'published_at']);
+    }
+
+    public function opiniTerbaru(int $jumlah = 3): Collection
+    {
+        return Opini::query()->terbit()->latest('published_at')->limit($jumlah)
+            ->get(['id', 'judul', 'slug', 'penulis', 'keterangan_penulis', 'kategori', 'ringkasan', 'isi', 'foto_path', 'published_at']);
     }
 
     public function agendaSidang(int $jumlah = 3): Collection

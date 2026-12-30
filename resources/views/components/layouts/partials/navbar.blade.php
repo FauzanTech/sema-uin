@@ -20,8 +20,7 @@
 
             {{-- Merek --}}
             <a href="{{ url('/') }}" wire:navigate class="flex items-center gap-3 text-ink no-underline" aria-label="{{ config('sema.nama') }}, ke beranda">
-                <span aria-hidden="true"
-                      class="grid size-10 place-items-center rounded-full bg-primary font-display text-lg font-bold text-on-primary shadow-[inset_0_-3px_0_var(--accent)]">S</span>
+                <img src="{{ asset('images/logo-sema.webp') }}" alt="" width="44" height="44" class="size-11 object-contain">
                 <span class="leading-tight">
                     <span class="block font-bold tracking-tight">{{ config('sema.nama_pendek') }}</span>
                     <span class="block text-xs text-ink-muted">Senat Mahasiswa</span>
@@ -110,7 +109,7 @@
                         @endforeach
                     </ul>
                     <a href="{{ url($g['sorotan']['path']) }}" wire:navigate
-                       class="group relative flex flex-col justify-end overflow-hidden rounded-[1.4rem] bg-primary p-5 text-on-primary no-underline">
+                       class="group relative flex flex-col justify-end overflow-hidden rounded-[1.4rem] bg-panel p-5 text-white no-underline">
                         <span aria-hidden="true" class="absolute -top-10 -right-10 size-40 rounded-full border-2 border-accent/60"></span>
                         <span aria-hidden="true" class="absolute -top-4 -right-16 size-40 rounded-full border border-accent/30"></span>
                         <span class="relative text-xs font-bold tracking-wide text-accent">Sorotan</span>

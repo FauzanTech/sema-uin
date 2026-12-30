@@ -12,7 +12,7 @@ use App\Models\Periode;
 use App\Models\Regulasi;
 use App\Models\Sidang;
 use App\Services\StatistikService;
-use Database\Seeders\DatabaseSeeder;
+use Database\Seeders\DemoSeeder;
 use Livewire\Livewire;
 
 it('tetap tampil tanpa data sama sekali', function () {
@@ -24,12 +24,13 @@ it('tetap tampil tanpa data sama sekali', function () {
 
 it('tampil dengan seluruh data seeder tanpa lazy loading (N+1)', function () {
     // Model::shouldBeStrict aktif di test, jadi lazy loading akan melempar exception.
-    $this->seed(DatabaseSeeder::class);
+    $this->seed(DemoSeeder::class);
 
     $this->get('/')
         ->assertOk()
         ->assertSee('Muhammad Rizky Ramadhan')
-        ->assertSee('Kenali Pengurus')
+        ->assertSee('Rubrik Opini')
+        ->assertSee('Law &amp; Track', false)
         ->assertSee('Hukum &amp; Regulasi', false);
 });
 
@@ -44,15 +45,14 @@ describe('pengurus', function () {
     it('menampilkan pimpinan, sambutan ketua, dan tema periode', function () {
         $ketua = Keanggotaan::factory()->jabatan(JabatanAnggota::Ketua)
             ->for($this->periode)
-            ->for(Anggota::factory()->state(['nama' => 'Nurul Aisyah Putri', 'kutipan' => 'Kutipan singkat ketua.']))
+            ->for(Anggota::factory()->state(['nama' => 'Nurul Aisyah Putri']))
             ->create();
 
         $this->get('/')
             ->assertSee('Nurul Aisyah Putri')
-            ->assertSee('Kutipan singkat ketua.')
             ->assertSee('Paragraf kedua sambutan.')
             ->assertSee('Mendengar, Mengawal, Membuktikan')
-            ->assertSee('Ketua Senat Mahasiswa');
+            ->assertSee('Ketua Umum');
     });
 
     it('menampilkan ketua dan jumlah anggota tiap komisi pada periode aktif', function () {
@@ -69,15 +69,6 @@ describe('pengurus', function () {
             ->assertSee('Annisa Fitriani')
             ->assertSee('Ketua Komisi B')
             ->assertSee('3 anggota');
-    });
-
-    it('memakai mozaik inisial bila foto bersama belum ada', function () {
-        Keanggotaan::factory()->jabatan(JabatanAnggota::Ketua)->for($this->periode)
-            ->for(Anggota::factory()->state(['nama' => 'Siti Khadijah']))->create();
-
-        $this->get('/')
-            ->assertDontSee('class="duotone', false)
-            ->assertSee('SK');
     });
 
     it('menampilkan foto bersama beserta alt text bila tersedia', function () {
@@ -177,6 +168,8 @@ describe('statistik', function () {
             'aspirasi_ditindaklanjuti' => 2,
             'regulasi_terbit' => 1,
             'sidang_digelar' => 4,
+            'opini_terbit' => 0,
+            'berita_terbit' => 0,
         ]);
     });
 

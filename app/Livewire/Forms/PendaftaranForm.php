@@ -49,7 +49,7 @@ class PendaftaranForm extends Form
             'email' => ['required', 'email:rfc', 'max:120'],
             'no_hp' => ['required', 'regex:/^(\+62|62|0)8[0-9]{7,12}$/'],
             'fakultas_id' => ['required', 'integer', Rule::exists('fakultas', 'id')],
-            'prodi' => ['required', 'string', 'max:100'],
+            'prodi' => ['nullable', 'string', 'max:100'],
             'angkatan' => ['required', 'integer', 'between:'.(now()->year - 7).','.now()->year],
             'pilihan_komisi_1_id' => ['required', 'integer', Rule::exists('komisi', 'id')],
             'pilihan_komisi_2_id' => ['nullable', 'integer', Rule::exists('komisi', 'id'), 'different:form.pilihan_komisi_1_id'],
@@ -64,7 +64,7 @@ class PendaftaranForm extends Form
     {
         return [
             'nama' => 'nama', 'nim' => 'NIM', 'email' => 'email', 'no_hp' => 'nomor WhatsApp',
-            'fakultas_id' => 'fakultas', 'prodi' => 'program studi', 'angkatan' => 'angkatan',
+            'fakultas_id' => 'program studi', 'prodi' => 'program studi', 'angkatan' => 'angkatan',
             'pilihan_komisi_1_id' => 'pilihan komisi pertama', 'pilihan_komisi_2_id' => 'pilihan komisi kedua',
             'motivasi' => 'motivasi', 'pengalaman' => 'pengalaman', 'cv' => 'CV', 'setuju' => 'pernyataan',
         ];

@@ -16,7 +16,7 @@ php artisan test                 # pastikan hijau sebelum naik
 ```dotenv
 APP_ENV=production
 APP_DEBUG=false
-APP_URL=https://sema.uin.ac.id
+APP_URL=https://semafsh-uinam.com
 APP_TIMEZONE=Asia/Makassar        # sesuaikan zona waktu kampus
 
 DB_CONNECTION=mysql
@@ -29,11 +29,7 @@ SESSION_SECURE_COOKIE=true
 CACHE_STORE=file                  # atau redis di VPS
 QUEUE_CONNECTION=database
 
-SEMA_NAMA="Senat Mahasiswa UIN ..."
-SEMA_EMAIL=...
-SEMA_WHATSAPP=62...
-SEMA_ALAMAT="..."
-SEMA_INSTAGRAM=https://instagram.com/...
+# Identitas SEMA-FSH sudah jadi bawaan di config/sema.php; tulis SEMA_* hanya bila berubah
 ```
 
 Jangan isi `ADMIN_PASSWORD` di produksi. Seeder akun admin hanya berjalan di lokal.
@@ -78,10 +74,17 @@ Nginx: `root /var/www/sema/public;`, `try_files $uri $uri/ /index.php?$query_str
 
 ## 5. Setelah online
 
-- Ganti `Sitemap:` di `public/robots.txt` menjadi URL lengkap, mis. `Sitemap: https://sema.uin.ac.id/sitemap.xml`, lalu daftarkan di Google Search Console.
-- Unggah logo asli ke `public/images/logo-sema.webp` (otomatis dipakai di halaman Tentang) dan `public/og-image.png` (1200×630, gambar pratinjau saat dibagikan).
-- Isi konten nyata lewat admin: Halaman → Tentang, Periode (foto bersama & sambutan), Anggota (foto), Regulasi (PDF).
-- Hapus data contoh: `php artisan migrate:fresh --force` lalu `php artisan sema:admin` **sebelum** mengisi data asli.
+- Ganti `Sitemap:` di `public/robots.txt` menjadi URL lengkap, mis. `Sitemap: https://semafsh-uinam.com/sitemap.xml`, lalu daftarkan di Google Search Console.
+- Periksa konten lewat admin: Periode, Anggota, Halaman → Tentang, Law & Track.
+
+### Memindahkan data dari situs WordPress
+
+`php artisan sema:impor` mengisi berita, opini, dokumen, pengurus, dan bank aspirasi. Foto & PDF diunduh dari situs lama,
+jadi jalankan **sebelum** domain dialihkan ke server baru. Kalau domain sudah telanjur pindah, unggah folder
+`storage/app/private/impor` dari laptop (cache semua berkas) lalu jalankan perintahnya: berkas diambil dari sana.
+Berkas yang gagal dilaporkan di akhir; ulangi perintahnya untuk melengkapi. Data yang sudah ada tidak ditimpa.
+
+Alamat lama (`/organisasi`, `/law-tracking`, `/rubrik-opini`, berita di `/{slug}`, dan lainnya) dialihkan 301 otomatis.
 
 ## 6. Backup
 

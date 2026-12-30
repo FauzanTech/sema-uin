@@ -45,7 +45,7 @@ class PendaftarRelationManager extends RelationManager
             TextEntry::make('status')->badge(),
             TextEntry::make('nama'), TextEntry::make('nim'),
             TextEntry::make('email')->copyable(), TextEntry::make('no_hp')->label('WhatsApp')->copyable(),
-            TextEntry::make('fakultas.nama')->label('Fakultas'), TextEntry::make('prodi'),
+            TextEntry::make('fakultas.nama')->label('Program studi'),
             TextEntry::make('pilihan1.nama')->label('Pilihan 1'), TextEntry::make('pilihan2.nama')->label('Pilihan 2')->placeholder('—'),
             TextEntry::make('motivasi')->columnSpanFull(),
             TextEntry::make('pengalaman')->columnSpanFull()->placeholder('—'),
@@ -62,7 +62,7 @@ class PendaftarRelationManager extends RelationManager
             ->columns([
                 TextColumn::make('nama')->searchable()->weight('medium')->description(fn (Pendaftar $p) => $p->kode),
                 TextColumn::make('nim')->searchable(),
-                TextColumn::make('fakultas.singkatan')->label('Fak.'),
+                TextColumn::make('fakultas.singkatan')->label('Prodi'),
                 TextColumn::make('pilihan1.singkatan')->label('Pilihan')->badge(),
                 TextColumn::make('status')->badge(),
                 TextColumn::make('created_at')->label('Daftar')->since(),

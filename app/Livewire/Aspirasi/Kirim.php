@@ -50,9 +50,9 @@ class Kirim extends Component
         // Mengubah mode anonim mengosongkan identitas & error terkait.
         if ($field === 'is_anonim') {
             if ($this->form->is_anonim) {
-                $this->form->reset('nama_pengirim', 'email_pengirim', 'nim_pengirim');
+                $this->form->reset('nama_pengirim', 'email_pengirim', 'nim_pengirim', 'no_hp_pengirim', 'angkatan_pengirim');
             }
-            $this->resetValidation(['form.nama_pengirim', 'form.email_pengirim', 'form.nim_pengirim']);
+            $this->resetValidation(['form.nama_pengirim', 'form.email_pengirim', 'form.nim_pengirim', 'form.no_hp_pengirim', 'form.angkatan_pengirim']);
 
             return;
         }

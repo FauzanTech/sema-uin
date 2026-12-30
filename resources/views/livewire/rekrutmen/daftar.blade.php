@@ -43,18 +43,17 @@
                             <x-form.field name="form.angkatan" label="Angkatan" :wajib="true"><x-form.input name="form.angkatan" type="number" wire:model.blur="form.angkatan" min="{{ now()->year - 7 }}" max="{{ now()->year }}" /></x-form.field>
                             <x-form.field name="form.email" label="Email" :wajib="true"><x-form.input name="form.email" type="email" wire:model.blur="form.email" autocomplete="email" /></x-form.field>
                             <x-form.field name="form.no_hp" label="Nomor WhatsApp" :wajib="true"><x-form.input name="form.no_hp" type="tel" wire:model.blur="form.no_hp" placeholder="08…" autocomplete="tel" /></x-form.field>
-                            <x-form.field name="form.fakultas_id" label="Fakultas" :wajib="true"><x-form.select name="form.fakultas_id" wire:model.blur="form.fakultas_id" :options="$this->fakultas" /></x-form.field>
-                            <x-form.field name="form.prodi" label="Program studi" :wajib="true"><x-form.input name="form.prodi" wire:model.blur="form.prodi" /></x-form.field>
+                            <x-form.field name="form.fakultas_id" label="Program studi" class="sm:col-span-2" :wajib="true"><x-form.select name="form.fakultas_id" wire:model.blur="form.fakultas_id" :options="$this->fakultas" /></x-form.field>
                         </div>
 
                         <div @class(['grid gap-5', 'hidden' => $langkah !== 2])>
                             <x-form.field name="form.pilihan_komisi_1_id" label="Pilihan komisi pertama" :wajib="true">
-                                <div class="grid gap-3 sm:grid-cols-3">
+                                <div class="grid gap-3 sm:grid-cols-2">
                                     @foreach ($this->komisi as $k)
                                         <label class="cursor-pointer rounded-2xl border-2 p-4 transition-colors {{ (int) $form->pilihan_komisi_1_id === $k->id ? 'border-primary bg-primary-soft' : 'border-line hover:border-line-strong' }}">
                                             <input type="radio" class="sr-only" value="{{ $k->id }}" wire:model.live="form.pilihan_komisi_1_id">
-                                            <span class="font-display text-3xl font-semibold text-primary">{{ $k->singkatan }}</span>
-                                            <span class="mt-1 block text-sm font-semibold">{{ $k->namaDanBidang()[1] }}</span>
+                                            <x-ikon :name="$k->ikon()" class="size-7 text-primary" />
+                                            <span class="mt-1 block text-sm font-semibold">{{ $k->judulSingkat() }}</span>
                                         </label>
                                     @endforeach
                                 </div>

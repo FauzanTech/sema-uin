@@ -34,6 +34,28 @@ class Komisi extends Model
         return [$this->nama, null];
     }
 
+    /** Bidang bila ada di dalam kurung, selain itu nama komisi apa adanya. */
+    public function judulSingkat(): string
+    {
+        [$nama, $bidang] = $this->namaDanBidang();
+
+        return $bidang ?? $nama;
+    }
+
+    /** Ikon <x-ikon> berdasarkan bidang kerja komisi. */
+    public function ikon(): string
+    {
+        $nama = mb_strtolower($this->nama);
+
+        return match (true) {
+            str_contains($nama, 'disiplin') => 'perisai',
+            str_contains($nama, 'aspirasi') => 'megafon',
+            str_contains($nama, 'kebijakan'), str_contains($nama, 'hukum') => 'timbangan',
+            str_contains($nama, 'pengawasan') => 'mata',
+            default => 'grup',
+        };
+    }
+
     public function sidang(): HasMany
     {
         return $this->hasMany(Sidang::class);

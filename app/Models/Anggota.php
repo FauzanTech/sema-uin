@@ -28,15 +28,14 @@ class Anggota extends Model
 
     protected $fillable = [
         'nama', 'slug', 'fakultas_id', 'prodi', 'angkatan', 'foto_path', 'bio', 'instagram',
-        'kutipan', 'fokus', 'fakta_unik', 'tiktok', 'linkedin',
     ];
 
     protected function casts(): array
     {
-        return ['fokus' => 'array', 'angkatan' => 'integer'];
+        return ['angkatan' => 'integer'];
     }
 
-    /** Nama depan untuk sapaan singkat ("Halo, aku Rizky"). */
+    /** Nama depan untuk sapaan singkat (tanda tangan sambutan). */
     public function namaPanggilan(): string
     {
         $kata = collect(explode(' ', Str::squish($this->nama)))
@@ -51,8 +50,6 @@ class Anggota extends Model
     {
         return array_filter([
             'Instagram' => $this->instagram ? 'https://instagram.com/'.ltrim($this->instagram, '@') : null,
-            'TikTok' => $this->tiktok ? 'https://tiktok.com/@'.ltrim($this->tiktok, '@') : null,
-            'LinkedIn' => $this->linkedin ? (str_starts_with($this->linkedin, 'http') ? $this->linkedin : 'https://linkedin.com/in/'.$this->linkedin) : null,
         ]);
     }
 

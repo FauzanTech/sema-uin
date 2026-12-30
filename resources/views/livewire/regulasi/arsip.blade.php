@@ -7,10 +7,11 @@
 
 <div>
     <x-page-header
-        bab="Produk Hukum"
-        judul="Arsip regulasi, terbuka untuk semua"
-        deskripsi="AD/ART, peraturan, keputusan, ketetapan, dan rekomendasi Senat Mahasiswa. Setiap dokumen bisa dibaca langsung dan diunduh, termasuk versi lamanya."
-        :breadcrumb="[['label' => 'Regulasi']]">
+        bab="Law & Track"
+        judul="Aturan kampus, *terbuka* untuk semua"
+        deskripsi="Undang-undang, keputusan rektor dan dekan, surat edaran, pedoman, dan produk hukum SEMA. Baca langsung atau unduh PDF-nya."
+        :breadcrumb="[['label' => 'Law & Track']]">
+        @if (count($this->hitungStatus) > 1)
         <ol class="mt-10 grid gap-3 sm:grid-cols-4" aria-label="Jumlah regulasi per status">
             @foreach ($pipa as $i => $s)
                 <li>
@@ -30,6 +31,7 @@
                 </li>
             @endforeach
         </ol>
+        @endif
     </x-page-header>
 
     <section class="py-[clamp(2.5rem,6vw,4rem)]">
@@ -37,9 +39,9 @@
             {{-- Pencarian & filter --}}
             <div class="sticky top-[5.5rem] z-20 mb-6 grid gap-3 rounded-card border border-line bg-surface/95 p-3 shadow-card backdrop-blur sm:p-4 lg:grid-cols-[1fr_auto]">
                 <label class="relative block">
-                    <span class="sr-only">Cari regulasi</span>
+                    <span class="sr-only">Cari dokumen</span>
                     <x-ikon name="cari" class="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-ink-muted" />
-                    <input type="search" wire:model.live.debounce.350ms="q" placeholder="Cari judul atau isi ringkasan, mis. “pemira”, “kode etik”…"
+                    <input type="search" wire:model.live.debounce.350ms="q" placeholder="Cari judul atau isi ringkasan, mis. “skripsi”, “UKT”…"
                            class="min-h-12 w-full rounded-full border border-line-strong bg-bg pr-4 pl-12 focus:border-primary focus:ring-4 focus:ring-primary-soft focus:outline-none">
                     <span wire:loading wire:target="q" class="absolute top-1/2 right-4 -translate-y-1/2 text-xs text-ink-muted">mencari…</span>
                 </label>
@@ -63,7 +65,7 @@
             </div>
 
             <div class="mb-6 flex flex-wrap items-center gap-2">
-                @foreach (JenisRegulasi::cases() as $j)
+                @foreach (array_filter(JenisRegulasi::cases(), fn ($j) => ($this->hitungJenis[$j->value] ?? 0) > 0 || $jenis === $j->value) as $j)
                     <x-tab-link :aktif="$jenis === $j->value" wire:click="setJenis('{{ $j->value }}')">
                         {{ $j->label() }} <span class="font-mono text-xs opacity-70">{{ $this->hitungJenis[$j->value] ?? 0 }}</span>
                     </x-tab-link>
@@ -79,12 +81,12 @@
             {{-- Daftar --}}
             <div wire:loading.remove wire:target="q,jenis,tahun,status,urut,setJenis,bersihkan,gotoPage,nextPage,previousPage">
                 @if ($daftar->isEmpty())
-                    <x-empty-state judul="Tidak ada regulasi yang cocok">Coba kata kunci lain atau hapus beberapa filter.</x-empty-state>
+                    <x-empty-state judul="Tidak ada dokumen yang cocok">Coba kata kunci lain atau hapus beberapa filter.</x-empty-state>
                 @else
                     <ul class="grid gap-3">
                         @foreach ($daftar as $r)
                             <li wire:key="reg-{{ $r->id }}" x-data x-reveal="{{ min($loop->index, 5) * 40 }}"
-                                class="group relative grid gap-4 rounded-card border border-line bg-surface p-5 transition-[border-color,box-shadow] hover:border-line-strong hover:shadow-card sm:grid-cols-[auto_1fr_auto] sm:items-center sm:p-6">
+                                class="group relative grid gap-4 rounded-card border border-line bg-surface p-5 kartu-cetak sm:grid-cols-[auto_1fr_auto] sm:items-center sm:p-6">
                                 <span class="hidden size-14 shrink-0 place-items-center rounded-2xl bg-primary-soft text-primary sm:grid">
                                     <span class="text-center leading-none"><x-ikon name="dokumen" class="mx-auto size-5" /><span class="mt-1 block font-mono text-[0.65rem] font-medium">{{ $r->jenis->kode() }}</span></span>
                                 </span>
@@ -97,9 +99,11 @@
                                     <h2 class="mt-2 font-sans text-[1.08rem] font-bold leading-snug tracking-normal">
                                         <a href="{{ url('/regulasi/'.$r->slug) }}" wire:navigate class="text-ink no-underline after:absolute after:inset-0 hover:text-primary">{{ $r->judul }}</a>
                                     </h2>
-                                    <p class="mt-1 line-clamp-2 text-[0.95rem] text-ink-muted">{{ $r->ringkasan }}</p>
+                                    @if ($r->ringkasan)<p class="mt-1 line-clamp-2 text-[0.95rem] text-ink-muted">{{ $r->ringkasan }}</p>@endif
                                     <p class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm text-ink-muted">
-                                        <span class="font-mono text-[0.8rem]">{{ $r->nomor ?? 'Belum bernomor' }}</span>
+                                        @if ($r->nomor)<span class="font-mono text-[0.8rem]">{{ $r->nomor }}</span>@endif
+                                        @if ($r->penerbit)<span>{{ $r->penerbit }}</span>@endif
+                                        <span>{{ $r->tahun }}</span>
                                         @if ($r->tanggal_ditetapkan)<span>Ditetapkan {{ $r->tanggal_ditetapkan->translatedFormat('d M Y') }}</span>@endif
                                         @if ($r->versiTerkini)<span>PDF · {{ $r->versiTerkini->ukuranTerbaca() }}{{ $r->versiTerkini->jumlah_halaman ? ' · '.$r->versiTerkini->jumlah_halaman.' hlm' : '' }}</span>@endif
                                     </p>

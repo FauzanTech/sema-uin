@@ -90,8 +90,8 @@ class Arsip extends Component
             ->paginate(10);
 
         return view('livewire.regulasi.arsip', ['daftar' => $daftar])->layoutData([
-            'title' => 'Regulasi & Produk Hukum',
-            'description' => 'Arsip terbuka AD/ART, peraturan, keputusan, ketetapan, dan rekomendasi Senat Mahasiswa. Cari, baca, dan unduh PDF-nya.',
+            'title' => 'Law & Track',
+            'description' => 'Arsip undang-undang, keputusan rektor dan dekan, surat edaran, pedoman, dan produk hukum SEMA-FSH UINAM. Cari, baca, dan unduh PDF-nya.',
         ]);
     }
 }

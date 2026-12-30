@@ -4,6 +4,7 @@ namespace App\Livewire\Berita;
 
 use App\Enums\KategoriBerita;
 use App\Models\Berita;
+use Illuminate\Support\Facades\Cache;
 use Livewire\Attributes\Layout;
 use Livewire\Attributes\Url;
 use Livewire\Component;
@@ -33,6 +34,14 @@ class Index extends Component
         $this->resetPage();
     }
 
+    /** Hanya kategori yang punya berita terbit. @return list<KategoriBerita> */
+    private function opsiKategori(): array
+    {
+        $dipakai = Cache::remember('beranda.kategori-berita', 600, fn () => Berita::query()->terbit()->toBase()->distinct()->pluck('kategori')->all());
+
+        return array_values(array_filter(KategoriBerita::cases(), fn ($k) => in_array($k->value, $dipakai, true)));
+    }
+
     public function render()
     {
         $kolom = ['id', 'judul', 'slug', 'kategori', 'ringkasan', 'isi', 'cover_path', 'cover_alt', 'published_at', 'status'];
@@ -50,9 +59,13 @@ class Index extends Component
             ->latest('published_at')
             ->paginate(9, $kolom);
 
-        return view('livewire.berita.index', ['utama' => $utama, 'daftar' => $daftar])->layoutData([
-            'title' => 'Berita & Siaran Pers',
-            'description' => 'Kabar terbaru Senat Mahasiswa: hasil sidang, pengumuman, siaran pers, dan opini.',
+        return view('livewire.berita.index', [
+            'utama' => $utama,
+            'daftar' => $daftar,
+            'opsiKategori' => $this->opsiKategori(),
+        ])->layoutData([
+            'title' => 'Berita',
+            'description' => 'Kabar kegiatan SEMA-FSH, himpunan mahasiswa, pengabdian, sidang, dan kerja sama di Fakultas Syariah dan Hukum UIN Alauddin Makassar.',
         ]);
     }
 }

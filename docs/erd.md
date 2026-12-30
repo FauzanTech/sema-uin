@@ -3,7 +3,13 @@
 Tahap 2. Rancangan basis data (MySQL 8, InnoDB, utf8mb4). Belum ada migration.
 Daftar route dan component ada di [`routes-components.md`](routes-components.md).
 
-## Asumsi (cek dulu)
+## Perubahan Tahap 8
+
+- Tabel baru `opini`: judul, slug (unik), penulis, keterangan_penulis, kontak_penulis (admin saja), kategori, ringkasan, isi, foto_path, naskah_path (disk privat), status (`menunggu`/`terbit`/`ditolak`), published_at, dibaca, soft delete. Tidak berelasi ke `users`: penulisnya mahasiswa, bukan akun.
+- `regulasi.penerbit`: dokumen Law & Track juga berasal dari rektor, dekan, dan negara.
+- SEMA-nya tingkat fakultas, jadi tabel `fakultas` dipakai untuk **program studi**. Nama tabel dibiarkan agar relasi tidak berubah.
+
+## Asumsi awal
 
 Bagian CLAUDE.md berikut masih berupa placeholder, jadi rancangan ini memakai asumsi:
 
@@ -185,6 +191,8 @@ erDiagram
         string nama_pengirim "NULL jika anonim"
         string email_pengirim "NULL jika anonim"
         string nim_pengirim "NULL jika anonim"
+        string no_hp_pengirim "NULL jika anonim"
+        smallint angkatan_pengirim "NULL jika anonim"
         string status "diterima, dikaji, ditindaklanjuti, selesai, ditolak"
         boolean is_publik "tampil di halaman Ditindaklanjuti"
         text ringkasan_publik "versi yang disunting admin untuk publik"

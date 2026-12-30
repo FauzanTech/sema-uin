@@ -79,7 +79,7 @@ class AspirasiResource extends Resource
                 TextColumn::make('judul')->searchable()->limit(60)->wrap()->weight('medium'),
                 TextColumn::make('kategori.nama')->label('Kategori')->badge()->color('gray'),
                 TextColumn::make('komisi.singkatan')->label('Komisi')->badge(),
-                TextColumn::make('fakultas.singkatan')->label('Fakultas')->placeholder('—')->toggleable(),
+                TextColumn::make('fakultas.singkatan')->label('Program studi')->placeholder('—')->toggleable(),
                 TextColumn::make('status')->badge()->sortable(),
                 IconColumn::make('is_anonim')->label('Anonim')->boolean()->trueIcon(Heroicon::LockClosed)->falseIcon(Heroicon::User),
                 IconColumn::make('is_publik')->label('Publik')->boolean(),
@@ -115,7 +115,7 @@ class AspirasiResource extends Resource
                     TextEntry::make('status')->badge(),
                     TextEntry::make('kategori.nama')->label('Kategori'),
                     TextEntry::make('komisi.nama')->label('Komisi'),
-                    TextEntry::make('fakultas.nama')->label('Fakultas')->placeholder('Tidak disebutkan'),
+                    TextEntry::make('fakultas.nama')->label('Program studi')->placeholder('Tidak disebutkan'),
                     TextEntry::make('created_at')->label('Masuk')->dateTime('d M Y, H.i'),
                     IconEntry::make('is_publik')->label('Tampil di halaman publik')->boolean(),
                 ]),
@@ -129,6 +129,8 @@ class AspirasiResource extends Resource
                     TextEntry::make('nama_pengirim')->label('Nama')->placeholder('—'),
                     TextEntry::make('nim_pengirim')->label('NIM')->placeholder('—'),
                     TextEntry::make('email_pengirim')->label('Email')->placeholder('—')->copyable(),
+                    TextEntry::make('no_hp_pengirim')->label('No. HP')->placeholder('—')->copyable(),
+                    TextEntry::make('angkatan_pengirim')->label('Angkatan')->placeholder('—'),
                 ]),
             Section::make('Ringkasan publik')->columnSpanFull()
                 ->description('Versi yang tampil di halaman "Aspirasi yang Ditindaklanjuti". Isi asli tidak pernah dipublikasikan.')

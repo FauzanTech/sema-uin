@@ -27,14 +27,15 @@ class Beranda extends Component
         return view('livewire.beranda', [
             'periode' => $periode,
             'pengurus' => $pengurus,
-            'jumlahFakultas' => $pengurus->pluck('anggota.fakultas_id')->filter()->unique()->count(),
             'pimpinan' => $beranda->pimpinan($periode),
             'komisi' => $beranda->komisi($periode),
             'aspirasi' => $beranda->aspirasiDitindaklanjuti(),
-            'regulasi' => $beranda->regulasiTerbaru(),
+            'berita' => $beranda->beritaTerbaru(),
+            'opini' => $beranda->opiniTerbaru(),
+            'regulasi' => $beranda->regulasiTerbaru(5),
             'agenda' => $beranda->agendaSidang(),
         ])->layoutData([
-            'description' => 'Senat Mahasiswa UIN: kenali pengurus, baca produk hukum, pantau agenda sidang, dan sampaikan aspirasimu secara anonim.',
+            'description' => 'Website resmi Senat Mahasiswa Fakultas Syariah dan Hukum UIN Alauddin Makassar: kirim aspirasi dan opini, baca Law & Track, dan ikuti berita kegiatan mahasiswa.',
         ]);
     }
 }

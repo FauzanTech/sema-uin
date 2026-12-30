@@ -30,7 +30,7 @@ class KirimAspirasi
     ) {}
 
     /**
-     * @param  array{kategori_id:int, fakultas_id:?int, judul:string, isi:string, is_anonim:bool, nama_pengirim?:?string, email_pengirim?:?string, nim_pengirim?:?string}  $data
+     * @param  array{kategori_id:int, fakultas_id:?int, judul:string, isi:string, is_anonim:bool, nama_pengirim?:?string, email_pengirim?:?string, nim_pengirim?:?string, no_hp_pengirim?:?string, angkatan_pengirim?:?int}  $data
      * @param  list<UploadedFile>  $lampiran
      */
     public function handle(array $data, array $lampiran = []): Aspirasi
@@ -55,6 +55,8 @@ class KirimAspirasi
                     'nama_pengirim' => $anonim ? null : (Str::squish(strip_tags((string) ($data['nama_pengirim'] ?? ''))) ?: null),
                     'email_pengirim' => $anonim ? null : (Str::lower(trim((string) ($data['email_pengirim'] ?? ''))) ?: null),
                     'nim_pengirim' => $anonim ? null : (trim((string) ($data['nim_pengirim'] ?? '')) ?: null),
+                    'no_hp_pengirim' => $anonim ? null : (trim((string) ($data['no_hp_pengirim'] ?? '')) ?: null),
+                    'angkatan_pengirim' => $anonim ? null : ($data['angkatan_pengirim'] ?? null ?: null),
                     'status' => StatusAspirasi::Diterima,
                     'is_publik' => false,
                     'status_changed_at' => now(),

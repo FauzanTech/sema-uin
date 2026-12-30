@@ -25,7 +25,7 @@ class BersihkanCachePublik
 
     private function bersihkan(): void
     {
-        foreach (['sitemap.xml', 'regulasi.tahun', 'regulasi.hitung-status', 'regulasi.hitung-jenis', 'aspirasi.publik.ringkasan'] as $kunci) {
+        foreach (['sitemap.xml', 'regulasi.tahun', 'regulasi.hitung-status', 'regulasi.hitung-jenis', 'aspirasi.publik.ringkasan', 'beranda.kategori-berita'] as $kunci) {
             Cache::forget($kunci);
         }
 

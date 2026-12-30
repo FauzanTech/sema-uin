@@ -20,7 +20,7 @@ class Index extends Component
     #[Computed]
     public function daftarPeriode()
     {
-        return Periode::query()->orderByDesc('mulai')->get(['id', 'nama', 'slug', 'is_aktif', 'tema']);
+        return Periode::query()->orderByDesc('mulai')->get(['id', 'nama', 'slug', 'is_aktif', 'foto_bersama_path', 'foto_bersama_caption']);
     }
 
     #[Computed]
@@ -52,10 +52,8 @@ class Index extends Component
             'pimpinan' => $pimpinan,
             'komisi' => Komisi::query()->orderBy('urutan')->get(['id', 'nama', 'singkatan', 'slug', 'deskripsi']),
             'perKomisi' => $perKomisi,
-            'jumlahAnggota' => $semua->count(),
-            'jumlahFakultas' => $semua->pluck('anggota.fakultas_id')->filter()->unique()->count(),
         ])->layoutData([
-            'title' => 'Struktur & Anggota',
+            'title' => 'Pengurus',
             'description' => 'Susunan pimpinan, komisi, dan anggota Senat Mahasiswa per periode kepengurusan.',
         ]);
     }

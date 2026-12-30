@@ -15,37 +15,39 @@ class Navigasi
     {
         return [
             [
-                'label' => 'Profil',
-                'judul' => 'Kenali SEMA',
-                'deskripsi' => 'Siapa kami, apa wewenang kami, dan siapa yang mewakilimu.',
+                'label' => 'Tentang',
+                'judul' => 'Kenali SEMA-FSH',
+                'deskripsi' => 'Siapa kami, apa peran kami, dan siapa yang mewakilimu.',
                 'items' => [
-                    ['label' => 'Tentang SEMA', 'path' => '/tentang', 'ikon' => 'gedung', 'deskripsi' => 'Tugas, fungsi, wewenang, visi-misi, dan filosofi logo.'],
-                    ['label' => 'Struktur & Anggota', 'path' => '/struktur', 'ikon' => 'grup', 'deskripsi' => 'Pimpinan, komisi, dan anggota per periode.'],
+                    ['label' => 'Tentang Organisasi', 'path' => '/tentang', 'ikon' => 'gedung', 'deskripsi' => 'Profil, visi-misi, dan fungsi lembaga.'],
+                    ['label' => 'Pengurus', 'path' => '/struktur', 'ikon' => 'grup', 'deskripsi' => 'Pimpinan, komisi, dan anggota per periode.'],
                     ['label' => 'Galeri', 'path' => '/galeri', 'ikon' => 'foto', 'deskripsi' => 'Dokumentasi sidang dan kegiatan.'],
                 ],
                 'sorotan' => ['label' => 'Open Recruitment', 'path' => '/rekrutmen', 'teks' => 'Mau ikut mengawal kebijakan kampus? Lihat rekrutmen anggota yang sedang dibuka.'],
             ],
             [
-                'label' => 'Legislasi',
-                'judul' => 'Legislasi & Pengawasan',
-                'deskripsi' => 'Produk hukum, sidang, dan hasil pengawasan eksekutif. Semua terbuka.',
+                'label' => 'Program',
+                'judul' => 'Aspirasi & Opini',
+                'deskripsi' => 'Sampaikan keresahan dan pemikiranmu, lalu pantau hasilnya.',
                 'items' => [
-                    ['label' => 'Regulasi & Produk Hukum', 'path' => '/regulasi', 'ikon' => 'timbangan', 'deskripsi' => 'AD/ART, peraturan, keputusan, ketetapan.'],
-                    ['label' => 'Sidang & Rapat', 'path' => '/sidang', 'ikon' => 'palu', 'deskripsi' => 'Jadwal, agenda, notulensi, dan hasil keputusan.'],
-                    ['label' => 'Pengawasan & Laporan', 'path' => '/pengawasan', 'ikon' => 'mata', 'deskripsi' => 'Progres proker eksekutif dan LPJ SEMA.'],
+                    ['label' => 'Kirim Aspirasi', 'path' => '/aspirasi', 'exact' => true, 'ikon' => 'megafon', 'deskripsi' => 'Bisa anonim, dan dapat kode tiket.'],
+                    ['label' => 'Bank Aspirasi', 'path' => '/aspirasi/ditindaklanjuti', 'ikon' => 'centang', 'deskripsi' => 'Aspirasi yang sudah ditanggapi.'],
+                    ['label' => 'Lacak Tiket', 'path' => '/aspirasi/lacak', 'ikon' => 'tiket', 'deskripsi' => 'Lihat sudah sampai mana aspirasimu.'],
+                    ['label' => 'Rubrik Opini', 'path' => '/opini', 'exact' => true, 'ikon' => 'pena', 'deskripsi' => 'Tulisan dan pandangan mahasiswa.'],
+                    ['label' => 'Kirim Opini', 'path' => '/opini/kirim', 'ikon' => 'kirim', 'deskripsi' => 'Tulis langsung atau unggah naskah.'],
                 ],
-                'sorotan' => ['label' => 'Arsip regulasi', 'path' => '/regulasi', 'teks' => 'Cari aturan berdasarkan jenis, tahun, dan status berlaku. Baca dan unduh PDF-nya.'],
+                'sorotan' => ['label' => 'Program Kami', 'path' => '/program', 'teks' => 'Belum yakin harus lewat mana? Lihat beda aspirasi dan opini di sini.'],
             ],
             [
-                'label' => 'Aspirasi',
-                'judul' => 'Kotak Aspirasi',
-                'deskripsi' => 'Sampaikan keresahanmu, pantau prosesnya sampai tuntas.',
+                'label' => 'Law & Track',
+                'judul' => 'Law & Track',
+                'deskripsi' => 'Peraturan yang berlaku di kampus, sidang, dan hasil pengawasan.',
                 'items' => [
-                    ['label' => 'Kirim Aspirasi', 'path' => '/aspirasi', 'exact' => true, 'ikon' => 'megafon', 'deskripsi' => 'Anonim, aman, dan dapat kode tiket.'],
-                    ['label' => 'Lacak Tiket', 'path' => '/aspirasi/lacak', 'ikon' => 'tiket', 'deskripsi' => 'Lihat timeline status aspirasimu.'],
-                    ['label' => 'Aspirasi Ditindaklanjuti', 'path' => '/aspirasi/ditindaklanjuti', 'ikon' => 'centang', 'deskripsi' => 'Daftar terbuka hasil pengawalan.'],
+                    ['label' => 'Arsip Peraturan', 'path' => '/regulasi', 'ikon' => 'timbangan', 'deskripsi' => 'Undang-undang, keputusan, edaran, dan pedoman.'],
+                    ['label' => 'Sidang & Rapat', 'path' => '/sidang', 'ikon' => 'palu', 'deskripsi' => 'Jadwal, agenda, notulensi, dan hasil keputusan.'],
+                    ['label' => 'Pengawasan & Laporan', 'path' => '/pengawasan', 'ikon' => 'mata', 'deskripsi' => 'Progres program kerja eksekutif dan LPJ.'],
                 ],
-                'sorotan' => ['label' => 'Kirim sekarang', 'path' => '/aspirasi', 'teks' => 'Tiga langkah, kurang dari dua menit. Identitasmu tidak kami simpan.'],
+                'sorotan' => ['label' => 'Cari peraturan', 'path' => '/regulasi', 'teks' => 'Saring berdasarkan jenis dan tahun, lalu baca atau unduh PDF-nya.'],
             ],
         ];
     }
@@ -64,17 +66,18 @@ class Navigasi
     {
         return [
             ['label' => 'Tentang', 'path' => '/tentang'],
-            ['label' => 'Struktur', 'path' => '/struktur'],
-            ['label' => 'Regulasi', 'path' => '/regulasi'],
+            ['label' => 'Pengurus', 'path' => '/struktur'],
+            ['label' => 'Law & Track', 'path' => '/regulasi'],
             ['label' => 'Sidang', 'path' => '/sidang'],
             ['label' => 'Pengawasan', 'path' => '/pengawasan'],
             ['label' => 'Berita', 'path' => '/berita'],
         ];
     }
 
-    public static function aspirasi(): array
+    /** Aspirasi & opini (footer "Program"). */
+    public static function program(): array
     {
-        return self::grup()[2]['items'];
+        return self::grup()[1]['items'];
     }
 
     public static function lainnya(): array

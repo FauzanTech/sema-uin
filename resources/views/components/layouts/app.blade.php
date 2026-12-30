@@ -38,7 +38,7 @@
     <x-seo :title="$title" :description="$description" :type="$type" :image="$image" :noindex="$noindex" />
     <link rel="alternate" type="application/xml" title="Sitemap" href="{{ url('/sitemap.xml') }}">
 
-    <meta name="theme-color" content="#050E09">
+    <meta name="theme-color" content="#292E44">
     <link rel="icon" href="{{ asset('favicon.ico') }}">
 
     <link rel="preconnect" href="https://fonts.bunny.net" crossorigin>
@@ -62,6 +62,13 @@
     </main>
 
     <x-layouts.partials.footer />
+
+    @if (config('sema.kontak.whatsapp'))
+        <a href="https://wa.me/{{ config('sema.kontak.whatsapp') }}" target="_blank" rel="noopener"
+           class="fixed right-4 bottom-4 z-30 inline-flex size-14 items-center justify-center gap-2 rounded-full bg-[#0B7A4B] font-semibold text-white no-underline shadow-card transition-transform duration-300 hover:-translate-y-0.5 sm:right-6 sm:bottom-6 lg:w-auto lg:px-5">
+            <x-ikon name="whatsapp" class="size-6" /><span class="sr-only lg:not-sr-only">Tanya SEMA</span>
+        </a>
+    @endif
 
     @livewireScriptConfig
 </body>

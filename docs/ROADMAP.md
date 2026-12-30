@@ -11,9 +11,10 @@
 | 4b Kotak Aspirasi (stepper 3 langkah, honeypot, rate limit HMAC, lampiran WebP) | ✅ |
 | 5 Lacak tiket, aspirasi publik, arsip regulasi + PDF, sidang (kalender) + notulensi, Tentang, Struktur (bagan), Komisi, Pengawasan, Berita, Rekrutmen multi-step, Galeri, Kontak | ✅ |
 | 6 Filament: 16 resource, satu akun admin (`sema:admin`), audit log read-only, dasbor | ✅ |
-| 7 SEO (meta, OG, JSON-LD, sitemap), cache, 134 test Pest, `docs/DEPLOY.md` | ✅ |
+| 7 SEO (meta, OG, JSON-LD, sitemap), cache, 147 test Pest, `docs/DEPLOY.md` | ✅ |
+| 8 Penyesuaian dengan semafsh-uinam.com: identitas & palet nila, Rubrik Opini, Program, Law & Track, WhatsApp, redirect URL lama, impor data asli, panggung dihapus | ✅ |
 
-Sisa pekerjaan non-kode: isi konten asli (logo, foto, PDF), placeholder identitas di `.env` (`SEMA_*`), dan deploy.
+Sisa pekerjaan non-kode: cek data pengurus & kontak bersama SEMA-FSH, lalu deploy.
 
 Simpan file ini di `docs/ROADMAP.md`. Tempel prompt tiap tahap ke Claude Code satu per satu.
 Mulai sesi baru (`/clear`) setiap ganti tahap supaya konteks tetap bersih; CLAUDE.md tetap terbaca.
